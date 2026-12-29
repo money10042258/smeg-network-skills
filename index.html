@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>信保基金網路系統管理技能全覽｜作品展示與從零教學</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf4f2; --panel:#ffffff; --panel2:#e2efec; --ink:#10262b; --muted:#4c656b;
+  --line:#c3d9d4; --brand:#0b6e63; --brand2:#0e7c86; --bonus:#b45309; --bonus-bg:#fdf0dd;
+  --need:#0b6e63; --need-bg:#dcf2ec; --exam:#5b4bc4; --exam-bg:#e9e6fb; --work:#a11c5e; --work-bg:#fbe4ef;
+  --good:#177245; --bad:#b42318; --code-bg:#0a1f24; --code-ink:#d3f2e9; --code-com:#7fb8a8;
+  --shadow:0 10px 30px rgba(16,38,43,.10); --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#08161a;--panel:#10262c;--panel2:#16333a;--ink:#e6f4f1;--muted:#a3c2bc;--line:#274a52;
+  --brand:#3ec6a8;--brand2:#3ec6cf;--bonus:#f5b25c;--bonus-bg:#3a2a12;--need:#4fd8bd;--need-bg:#0f352d;
+  --exam:#b3a8ff;--exam-bg:#2a2450;--work:#ff9ec4;--work-bg:#3d1630;--good:#5fd598;--bad:#ff9a8f;
+  --code-bg:#051114;--code-ink:#d3f2e9;--code-com:#6fae9e;--shadow:0 10px 30px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input,summary{min-height:40px;font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+.hero{background:linear-gradient(135deg,#053b36,#0b6e63 55%,#0e7c86);color:#fff;border-radius:0 0 28px 28px;
+  padding:34px 0 26px;margin-bottom:20px}
+.hero .wrap{padding-bottom:0}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);
+  padding:4px 12px;border-radius:999px;font-size:.86rem;font-weight:700}
+.hero h1{margin:14px 0 8px;font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.25;font-weight:900}
+.hero p{margin:0 0 16px;max-width:48em;color:#d8f3ec}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hero-stats div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 14px}
+.hero-stats b{display:block;font-size:1.35rem;line-height:1.3}
+.hero-stats span{font-size:.85rem;color:#c9eee4}
+.honest{margin-top:14px;background:rgba(0,0,0,.24);border-radius:12px;padding:10px 14px;font-size:.92rem}
+.toolbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:12px 0 10px}
+.toolbar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--panel);
+  border:1.5px solid var(--line);border-radius:999px;padding:0 14px}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);outline:none;min-width:0}
+.chip{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;
+  padding:6px 14px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.progress{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.92rem;color:var(--muted)}
+.progress .bar{flex:1;height:12px;background:var(--panel2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.progress .fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .3s}
+h2.sec{font-size:1.5rem;margin:34px 0 6px;font-weight:900}
+p.secsub{color:var(--muted);margin:0 0 16px;max-width:52em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;margin:0 0 18px}
+.card h3{margin:0 0 4px;font-size:1.28rem;font-weight:900;line-height:1.35}
+.card .sub{color:var(--muted);margin:0 0 12px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:900;vertical-align:2px;margin-right:6px}
+.b-need{background:var(--need-bg);color:var(--need)} .b-bonus{background:var(--bonus-bg);color:var(--bonus)}
+.b-exam{background:var(--exam-bg);color:var(--exam)} .b-work{background:var(--work-bg);color:var(--work)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.meta span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.86rem;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.fig{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px}
+.fig figcaption{font-size:.88rem;color:var(--muted);margin-top:8px;text-align:center;font-weight:700}
+.fig svg{width:100%;height:auto;display:block}
+.mantra{background:var(--need-bg);border:1.5px dashed var(--need);border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.mantra b{color:var(--need)}
+.mantra .big{font-size:1.12rem;font-weight:900;display:block;margin-top:2px}
+.metaphor{background:var(--bonus-bg);border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.metaphor b{color:var(--bonus)}
+ul.pts{margin:0 0 14px;padding-left:1.3em} ul.pts li{margin:5px 0}
+ol.steps{margin:0 0 14px;padding-left:1.4em} ol.steps li{margin:6px 0}
+table.cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:.94rem}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--panel2);font-weight:900}
+@media(max-width:640px){table.cmp{font-size:.88rem}table.cmp th,table.cmp td{padding:6px 7px}}
+.codebox{background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:14px 16px;margin:0 0 14px;overflow-x:auto}
+.codebox .ct{font-weight:900;color:#8fe3cf;margin-bottom:8px;font-size:.92rem}
+.codebox pre{margin:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88rem;line-height:1.7;white-space:pre}
+.codebox .com{color:var(--code-com)}
+.warn{background:var(--work-bg);border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.warn b{color:var(--work)}
+.tip{background:var(--exam-bg);border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.tip b{color:var(--exam)}
+details{border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:0 0 12px;background:var(--panel)}
+details summary{font-weight:900;cursor:pointer;padding:8px 0}
+.quiz .q{font-weight:900;margin:6px 0 10px}
+.quiz .opts{display:grid;gap:8px}
+.quiz .opt{text-align:left;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink)}
+.quiz .opt.right{border-color:var(--good);background:var(--need-bg)}
+.quiz .opt.wrong{border-color:var(--bad);background:var(--work-bg)}
+.quiz .why{display:none;margin-top:10px;background:var(--panel2);border-radius:12px;padding:10px 14px}
+.quiz .why.show{display:block}
+.flash{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 14px}
+.fcard{perspective:700px;min-height:118px;background:none;border:0;padding:0;text-align:left}
+.fcard .inner{position:relative;width:100%;height:100%;min-height:118px;transition:transform .45s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.fcard .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.fcard .front{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:900}
+.fcard .front small{font-weight:500;opacity:.85}
+.fcard .back{background:var(--panel2);border:1.5px solid var(--brand);color:var(--ink);transform:rotateY(180deg);font-size:.94rem}
+.done{display:flex;align-items:center;gap:10px;font-weight:900;background:var(--panel2);
+  border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--brand)}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:0 0 18px}
+.lab h3{margin:0 0 4px;font-size:1.25rem;font-weight:900}
+.lab .sub{color:var(--muted);margin:0 0 14px}
+.lab .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.lab input[type=text],.lab select{background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;
+  padding:8px 12px;color:var(--ink)}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:8px 18px;font-weight:900}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.out{background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:14px 16px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9rem;line-height:1.75;white-space:pre-wrap;word-break:break-all;min-height:64px}
+.out .ok{color:#5fd598}.out .no{color:#ff9a8f}.out .dim{color:var(--code-com)}
+.pods{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pod{background:var(--need-bg);border:1.5px solid var(--need);color:var(--need);border-radius:12px;
+  padding:8px 12px;font-weight:900;font-size:.88rem}
+.gantt{display:grid;gap:8px;margin:10px 0}
+.gantt .g{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;font-size:.9rem;font-weight:700}
+.gantt .track{background:var(--panel2);border-radius:999px;height:20px;position:relative;border:1px solid var(--line)}
+.gantt .fillbar{position:absolute;top:2px;bottom:2px;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+input[type=range]{accent-color:var(--brand);min-height:40px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 16px}
+.timeline div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.timeline b{display:block;color:var(--brand);font-size:1.05rem}
+.timeline span{font-size:.88rem;color:var(--muted)}
+footer{color:var(--muted);font-size:.9rem;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.hidden{display:none!important}
+.anchorbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.anchorbar a{background:var(--panel);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;
+  border-radius:999px;padding:8px 16px;font-weight:900;display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:640px){.codebox pre{white-space:pre-wrap;word-break:break-word;font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">中小企業信用保證基金 116 年資訊人員甄試</span>
+    <h1>網路系統管理技能全覽</h1>
+    <p>招募 <b>10 名</b>、起薪 <b>58,100 元</b>，是四類裡名額最多的一類。這一頁把簡章要求的每一項技能逐項拆開：必要經歷二選一、加分 6 項、筆試三科，全部用白話比喻、記憶口訣、心智圖、逐行註解、速記卡和小測驗教到會，還附 8 個可以親手操作的實作台。面試官打開這一頁，就能看到全部技能都在。</p>
+    <div class="hero-stats">
+      <div><b>10 名</b><span>招募名額（四類最多）</span></div>
+      <div><b>58,100 元</b><span>起薪</span></div>
+      <div><b>二選一</b><span>必要經歷：系統管理 或 資安防禦</span></div>
+      <div><b>6 項</b><span>加分技能逐項展示</span></div>
+      <div><b>3 科</b><span>筆試：網路概論／作業系統管理／資訊安全</span></div>
+      <div><b>台北</b><span>工作地點，需輪早班 08:00 到班</span></div>
+    </div>
+    <div class="honest">誠實標示：本頁是依官方簡章整理的教學與示範作品集。實作台是瀏覽器內的教學模擬，不是信保基金的真實系統；證照章節是備考路線圖，不冒充已持有證照。資格與時程以官方簡章為準，報名前請再核對一次。</div>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="anchorbar" aria-label="頁面導覽">
+    <a href="#mindmap">總心智圖</a><a href="#schedule">資格與時程</a><a href="#modules">技能模組</a><a href="#labs">實作台</a><a href="#finalquiz">總測驗</a>
+  </nav>
+
+  <h2 class="sec" id="mindmap">總心智圖：一張圖看懂這一類</h2>
+  <p class="secsub">先看全貌再鑽細節。中心是「網路系統管理」，四條主枝是必要經歷、加分技能、筆試三科、工作條件。口訣：<b>「兩條路進門、六件加分寶、三科定生死、早班八點到」</b>——兩條路＝經歷二選一，六件寶＝加分 6 項，三科＝筆試，早班＝工作條件。</p>
+  <figure class="fig" style="margin-bottom:8px">
+    <div id="bigMind"></div>
+    <figcaption>總心智圖：每一枝都對應下面一個模組，學完一枝就勾掉一枝。</figcaption>
+  </figure>
+
+  <h2 class="sec" id="schedule">資格門檻與考試時程</h2>
+  <p class="secsub">四類共同門檻：資訊相關科系畢業，<b>或</b>非資訊科系加勞動部 450 小時以上資訊職訓結訓證書。年齡、性別、兵役不限，免報名費。網路系統管理另外要經歷二選一（見模組 2，路徑 A 為模組 3–7、路徑 B 為模組 8–10），書面審查會看年資證明。</p>
+  <div class="timeline">
+    <div><b>1 月 6 日 17:00</b><span>報名截止（免報名費）</span></div>
+    <div><b>1 月 9 日</b><span>筆試：網路概論、作業系統管理、資訊安全（是非＋選擇）</span></div>
+    <div><b>1 月 16 日</b><span>口試</span></div>
+    <div><b>1 月 20 日</b><span>放榜</span></div>
+    <div><b>台北工作</b><span>需配合加班、輪早班 08:00 到班</span></div>
+  </div>
+
+  <div class="toolbar" id="modules">
+    <div class="row">
+      <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜尋技能、口訣、關鍵字…（例：DNS、防火牆、口訣）" aria-label="搜尋模組"></label>
+      <button class="chip" data-cat="all" aria-pressed="true">全部</button>
+      <button class="chip" data-cat="need" aria-pressed="false">必要技能</button>
+      <button class="chip" data-cat="bonus" aria-pressed="false">加分 6 項</button>
+      <button class="chip" data-cat="exam" aria-pressed="false">筆試三科</button>
+      <button class="chip" data-cat="work" aria-pressed="false">工作條件</button>
+    </div>
+    <div class="progress"><span id="progText">完成度 0 / 20</span><div class="bar"><div class="fill" id="progFill"></div></div><span>勾選只記在本次瀏覽</span></div>
+  </div>
+  <div id="moduleList"></div>
+  <p id="noResult" class="hidden" style="color:var(--muted);font-weight:700">找不到符合的模組，換個關鍵字試試。</p>
+
+  <h2 class="sec" id="labs">實作台：親手操作才算學會</h2>
+  <p class="secsub">8 個教學模擬，全部在瀏覽器內運作、不用安裝。每個實作台都對應簡章的一項技能，面試時可以現場演示「我懂它怎麼運作」。誠實標示：這是教學模擬，不是真實設備或真實系統。</p>
+
+  <section class="lab" id="lab-subnet">
+    <h3>實作 1｜子網路計算機（網路概論必考）</h3>
+    <p class="sub">輸入 IP 和 CIDR 前綴，立刻算出網路位址、廣播位址、可用主機數。口訣：「主機位數 h，可用主機 2 的 h 次方減 2」。</p>
+    <div class="row">
+      <input type="text" id="snIp" value="192.168.10.77" aria-label="IP 位址" size="16">
+      <label>/ <input type="text" id="snCidr" value="24" aria-label="CIDR 前綴" size="4"></label>
+      <button class="btn" id="snGo">計算</button>
+      <button class="btn ghost" data-sn="10.20.30.40/16">範例 /16</button>
+      <button class="btn ghost" data-sn="172.16.5.200/26">範例 /26</button>
+      <button class="btn ghost" data-sn="192.168.1.130/25">範例 /25</button>
+    </div>
+    <div class="out" id="snOut">按「計算」看結果。</div>
+  </section>
+
+  <section class="lab" id="lab-osi">
+    <h3>實作 2｜封包之旅：OSI 七層逐步走</h3>
+    <p class="sub">一封「信保基金網站請求」從你的電腦出發，逐層打包、逐層拆包。口訣：「物資網傳會表應」由下而上；寄出時由上而下打包。</p>
+    <div class="row">
+      <button class="btn" id="osiNext">下一步</button>
+      <button class="btn ghost" id="osiReset">重來</button>
+      <span id="osiStep" style="font-weight:900"></span>
+    </div>
+    <div id="osiFig"></div>
+    <div class="out" id="osiOut">按「下一步」開始打包。</div>
+  </section>
+
+  <section class="lab" id="lab-fw">
+    <h3>實作 3｜防火牆規則模擬器（資安防禦路徑）</h3>
+    <p class="sub">防火牆由上而下逐條比對，第一條符合就決定放行或阻擋，最後預設拒絕。口訣：「上先贏、尾全擋」。自己加規則，再送封包測試。</p>
+    <div class="row">
+      <select id="fwAct" aria-label="動作"><option value="ALLOW">ALLOW 放行</option><option value="DENY">DENY 阻擋</option></select>
+      <input type="text" id="fwSrc" value="192.168.1.0/24" aria-label="來源網段" size="15">
+      <select id="fwPort" aria-label="連接埠">
+        <option value="443">443 HTTPS</option><option value="80">80 HTTP</option>
+        <option value="22">22 SSH</option><option value="3389">3389 RDP</option><option value="53">53 DNS</option>
+      </select>
+      <button class="btn" id="fwAdd">加入規則（加在最上面）</button>
+      <button class="btn ghost" id="fwReset">還原預設規則</button>
+    </div>
+    <div class="out" id="fwRules"></div>
+    <div class="row" style="margin-top:12px">
+      <span style="font-weight:900">送測試封包：</span>
+      <input type="text" id="fwTestIp" value="192.168.1.50" aria-label="測試來源 IP" size="14">
+      <select id="fwTestPort" aria-label="測試連接埠">
+        <option value="443">443 HTTPS</option><option value="80">80 HTTP</option>
+        <option value="22">22 SSH</option><option value="3389">3389 RDP</option><option value="53">53 DNS</option>
+      </select>
+      <button class="btn" id="fwTest">送出封包</button>
+    </div>
+    <div class="out" id="fwOut">預設規則已載入，送一個封包試試。</div>
+  </section>
+
+  <section class="lab" id="lab-term">
+    <h3>實作 4｜指令終端模擬：Linux ＋ Windows</h3>
+    <p class="sub">系統管理員的日常就是打指令。點按鈕或直接輸入指令（試試 help），看懂每一條在做什麼。口訣：「先看狀態、再動手改」。</p>
+    <div class="row" id="termBtns"></div>
+    <div class="row">
+      <input type="text" id="termIn" placeholder="輸入指令，例：ping、ip a、Get-ADUser、help" aria-label="輸入指令" style="flex:1 1 220px">
+      <button class="btn" id="termGo">執行</button>
+    </div>
+    <div class="out" id="termOut">歡迎來到教學終端。輸入 help 看可用指令。</div>
+  </section>
+
+  <section class="lab" id="lab-console">
+    <h3>實作 5｜AD／DNS／WSUS 主控台模擬（系統管理路徑）</h3>
+    <p class="sub">三個 Windows Server 核心服務輪流操作：建帳號、加 DNS 紀錄、核准更新。口訣：「AD 管人、DNS 指路、WSUS 發藥（更新）」。</p>
+    <div class="row">
+      <button class="chip" data-tab="ad" aria-pressed="true">AD 帳號</button>
+      <button class="chip" data-tab="dns" aria-pressed="false">DNS 紀錄</button>
+      <button class="chip" data-tab="wsus" aria-pressed="false">WSUS 更新</button>
+    </div>
+    <div id="consoleBody"></div>
+    <div class="out" id="consoleOut" style="margin-top:12px">操作紀錄會出現在這裡。</div>
+  </section>
+
+  <section class="lab" id="lab-cloud">
+    <h3>實作 6｜雲架構組裝台（加分：雲架構微服務）</h3>
+    <p class="sub">勾選元件組一套雲端架構，系統即時評分：有沒有高可用、有沒有防護、有沒有監控。口訣：「入口擋、服務散、資料備、眼睛盯」。</p>
+    <div class="row" id="cloudOpts"></div>
+    <div id="cloudFig"></div>
+    <div class="out" id="cloudOut"></div>
+  </section>
+
+  <section class="lab" id="lab-ocp">
+    <h3>實作 7｜OpenShift Pod 擴縮模擬（加分：Red Hat OpenShift）</h3>
+    <p class="sub">流量來了就加 Pod、流量退了就減 Pod；砍掉一個 Pod，平台會自動補回來——這就是容器平台的自我修復。口訣：「想要幾台寫數字，平台自己湊齊」。</p>
+    <div class="row">
+      <label style="font-weight:900">期望 Pod 數 <input type="range" id="ocpRange" min="1" max="10" value="3" aria-label="期望 Pod 數"></label>
+      <b id="ocpNum">3</b>
+      <button class="btn ghost" id="ocpKill">隨機砍掉一個 Pod</button>
+    </div>
+    <div class="pods" id="ocpPods"></div>
+    <div class="out" id="ocpOut">Deployment 期望 3 個 Pod，平台已湊齊。</div>
+  </section>
+
+  <section class="lab" id="lab-gantt">
+    <h3>實作 8｜專案甘特圖（加分：專案管理）</h3>
+    <p class="sub">拖動「進度」滑桿，看網路升級專案五個階段的完成狀況與整體進度。口訣：「範疇、時程、成本、品質、風險」五件事一起管。</p>
+    <div class="gantt" id="ganttBox"></div>
+    <div class="row"><label style="font-weight:900;flex:1">整體進度 <input type="range" id="ganttRange" min="0" max="100" value="35" style="width:60%" aria-label="整體進度"></label><b id="ganttNum">35%</b></div>
+    <div class="out" id="ganttOut"></div>
+  </section>
+
+  <h2 class="sec" id="finalquiz">總測驗：20 題跨科大會考</h2>
+  <p class="secsub">網路概論、作業系統管理、資訊安全混合出題，型式比照筆試是非＋選擇。答完立刻看解析，最後給總分。目標：18 分以上再上考場。</p>
+  <div class="card"><div id="finalBox"></div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn" id="finalScore">看總分</button>
+      <button class="btn ghost" id="finalReset">重做一次</button>
+      <b id="finalResult" style="align-self:center"></b>
+    </div>
+  </div>
+
+  <footer>
+    <p><b>資料來源與誠實標示</b>：招募名額 10 名、起薪 58,100 元、學歷門檻（資訊科系或勞動部 450 小時職訓證書）、必要經歷二選一、加分 6 項、筆試三科（是非＋選擇）、工作條件（加班、輪早班 08:00 到班、台北）與時程，均依中小企業信用保證基金 116 年資訊人員甄試簡章整理；報名前請以官方簡章原文為準。教學內容為通用技術知識的白話整理，實作台為瀏覽器內教學模擬，示範架構與數據皆為教學範例，不冒充真實系統、真實經歷或已持有證照。資安內容僅限合法防禦與授權測試觀念。</p>
+    <p>學習路線建議：先讀模組 1–2 搞懂門檻與兩條路 → 筆試三科（模組 17–19）打底 → 必要技能（模組 3–10）逐項練實作台 → 加分 6 項（模組 11–16）補作品 → 總測驗 18 分以上 → 口試前重看每章口訣與速記卡。</p>
+  </footer>
+</div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+/* ---------- SVG 小工具 ---------- */
+function box(x,y,w,h,t,sub,fill){
+  return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill||"#0b6e63"}"/>`+
+  `<text x="${x+w/2}" y="${y+h/2-(sub?4:-5)}" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">${t}</text>`+
+  (sub?`<text x="${x+w/2}" y="${y+h/2+15}" text-anchor="middle" fill="#dff5ee" font-size="11">${sub}</text>`:"")+`</g>`;
+}
+function arrow(x1,y1,x2,y2,label){
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0e7c86" stroke-width="2.5" marker-end="url(#ah)"/>`+
+  (label?`<text x="${(x1+x2)/2}" y="${(y1+y2)/2-6}" text-anchor="middle" font-size="11" fill="#4c656b" font-weight="700">${label}</text>`:"");
+}
+const DEFS=`<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#0e7c86"/></marker></defs>`;
+function svg(w,h,inner,label){return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label||"示意圖"}">${DEFS}${inner}</svg>`;}
+
+/* ---------- 每模組示意圖 ---------- */
+const DIAG={
+gate:()=>svg(640,190, box(20,70,150,56,"資訊相關科系","直接符合")+
+  box(20,10,150,44,"非資訊科系","", "#b45309")+arrow(170,32,250,60,"＋450小時證書")+
+  box(255,62,150,62,"學歷門檻通過","四類共同","#5b4bc4")+arrow(405,93,480,93)+
+  box(485,62,140,62,"經歷二選一","見模組 2","#a11c5e"),"學歷門檻示意圖"),
+paths:()=>svg(640,210, box(15,78,130,56,"你","選一條路")+
+  arrow(145,90,230,45)+box(235,18,190,56,"路徑 A 系統管理","Cisco／Win／Linux 2年")+
+  arrow(145,122,230,160)+box(235,132,190,56,"路徑 B 資安防禦","FW／WAF／EDR 2年","#a11c5e")+
+  arrow(425,46,505,92)+arrow(425,160,505,118)+box(510,78,120,56,"書面審查","年資證明","#5b4bc4"),"經歷二選一示意圖"),
+switch:()=>svg(640,220, box(245,80,150,60,"Cisco 交換器","VLAN 分區","#0b6e63")+
+  box(20,15,130,48,"財務部 PC","VLAN 10")+box(20,160,130,48,"業務部 PC","VLAN 20","#0e7c86")+
+  box(490,15,130,48,"伺服器","VLAN 30","#5b4bc4")+box(490,160,130,48,"印表機","VLAN 10","#b45309")+
+  arrow(150,39,245,95)+arrow(150,184,245,125)+arrow(395,95,490,39)+arrow(395,125,490,184),"交換器與 VLAN 示意圖"),
+ad:()=>svg(640,210, box(240,75,160,62,"AD 網域控制站","帳號總管家")+
+  box(20,15,140,50,"使用者帳號","一人一帳","#0e7c86")+box(20,145,140,50,"群組權限","部門分組","#b45309")+
+  box(480,15,140,50,"群組原則 GPO","統一規定","#5b4bc4")+box(480,145,140,50,"登入驗證","Kerberos","#a11c5e")+
+  arrow(160,40,240,90)+arrow(160,170,240,122)+arrow(400,90,480,40)+arrow(400,122,480,170),"AD 示意圖"),
+dns:()=>svg(640,190, box(15,68,130,56,"你的電腦","問：官網在哪")+
+  arrow(145,86,225,86,"查詢名稱")+box(230,62,150,68,"DNS 伺服器","電話簿","#5b4bc4")+
+  arrow(380,86,460,86,"回 IP")+box(465,68,155,56,"203.0.113.10","連上網站","#0e7c86")+
+  `<text x="320" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#4c656b">A 紀錄＝名字→IPv4　CNAME＝別名　MX＝郵件　PTR＝反查</text>`,"DNS 查詢示意圖"),
+wsus:()=>svg(640,210, box(15,78,140,56,"微軟更新","每月發佈")+
+  arrow(155,106,235,106)+box(240,72,160,68,"WSUS 伺服器","先測再發","#b45309")+
+  arrow(400,90,480,40)+arrow(400,122,480,168)+box(485,15,140,50,"部門電腦群","核准後更新","#0e7c86")+
+  box(485,145,140,50,"伺服器群","維護時段更新","#5b4bc4"),"WSUS 示意圖"),
+linux:()=>svg(640,210, box(240,75,160,62,"Linux 伺服器","穩定耐操")+
+  box(15,15,145,50,"SSH 遠端登入","port 22","#0e7c86")+box(15,145,145,50,"權限 rwx","誰能讀寫執行","#b45309")+
+  box(480,15,145,50,"systemd 服務","開機自動跑","#5b4bc4")+box(480,145,145,50,"log 日誌","出事查紀錄","#a11c5e")+
+  arrow(160,40,240,90)+arrow(160,170,240,122)+arrow(400,90,480,40)+arrow(400,122,480,170),"Linux 示意圖"),
+fw:()=>svg(640,200, box(15,72,130,56,"網際網路","外人")+
+  arrow(145,92,215,92)+box(220,58,170,84,"防火牆","逐條比對規則","#a11c5e")+
+  arrow(390,84,465,50,"ALLOW")+arrow(390,118,465,152,"DENY")+
+  box(470,25,150,50,"內部服務","HTTPS 放行","#0b6e63")+box(470,128,150,50,"被擋下","RDP 拒絕","#5b4bc4"),"防火牆示意圖"),
+waf:()=>svg(640,200, box(15,72,130,56,"攻擊者","SQL 注入字串","#a11c5e")+
+  arrow(145,100,220,100)+box(225,58,170,84,"WAF","看懂 HTTP 內容","#b45309")+
+  arrow(395,84,470,50,"正常請求")+arrow(395,118,470,152,"惡意攔截")+
+  box(475,25,150,50,"網站伺服器","安全運作","#0b6e63")+box(475,128,150,50,"告警紀錄","通知管理員","#5b4bc4"),"WAF 示意圖"),
+edr:()=>svg(640,210, box(240,75,165,62,"EDR 主控台","全公司眼睛","#a11c5e")+
+  box(15,15,145,50,"員工電腦 A","行為監控","#0e7c86")+box(15,145,145,50,"員工電腦 B","異常隔離","#b45309")+
+  box(485,15,140,50,"勒索行為","即時阻擋","#5b4bc4")+box(485,145,140,50,"事件調查","還原全程","#0b6e63")+
+  arrow(160,40,240,90)+arrow(160,170,240,122)+arrow(405,90,485,40)+arrow(405,122,485,170),"EDR 示意圖"),
+arch:()=>svg(640,230, box(255,8,130,46,"網際網路","")+
+  arrow(320,54,320,78)+box(240,80,160,48,"防火牆＋WAF","入口防護","#a11c5e")+
+  arrow(280,128,150,158)+arrow(360,128,490,158)+
+  box(60,160,180,52,"核心交換器","VLAN 分區","#0b6e63")+box(400,160,180,52,"伺服器區 DMZ","對外服務","#5b4bc4")+
+  `<text x="320" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#4c656b">分區隔離＋備援線路＋監控告警＝架構設計三原則</text>`,"網路架構示意圖"),
+gantt:()=>svg(640,190, ["需求確認","設備採購","建置測試","教育訓練","正式上線"].map((t,i)=>
+  `<text x="15" y="${36+i*32}" font-size="13" font-weight="900" fill="#4c656b">${t}</text>`+
+  `<rect x="${110+i*70}" y="${20+i*32}" width="180" height="20" rx="10" fill="${["#0b6e63","#0e7c86","#5b4bc4","#b45309","#a11c5e"][i]}"/>`).join(""),"甘特圖示意"),
+cloud:()=>svg(640,220, box(15,82,130,56,"使用者","")+
+  arrow(145,110,215,110)+box(220,78,150,64,"負載平衡","分流入口","#0e7c86")+
+  arrow(370,95,450,45)+arrow(370,125,450,168)+
+  box(455,18,165,52,"微服務 A／B／C","各自擴縮","#5b4bc4")+box(455,145,165,52,"資料庫＋備份","異地複寫","#b45309"),"雲架構示意圖"),
+cert:()=>svg(640,200, box(15,72,140,56,"AZ-900","雲端入門","#0e7c86")+
+  arrow(155,100,225,100)+box(230,72,160,56,"AZ-104","系統管理員")+
+  arrow(390,100,460,100)+box(465,72,160,56,"AZ-500／SC-100","資安專家","#a11c5e")+
+  `<text x="320" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#4c656b">微軟證照路線：入門 → 管理 → 資安，一階一階爬</text>`,"微軟證照路線圖"),
+seccert:()=>svg(640,220, box(15,15,190,52,"CCNA → CCNP","Cisco 網路","#0b6e63")+
+  box(225,15,190,52,"RHCE","Red Hat Linux","#b45309")+box(435,15,190,52,"CEH／ECIH","攻防與事件處理","#a11c5e")+
+  box(120,120,190,56,"CISSP","資安管理最高階","#5b4bc4")+box(345,120,190,56,"本職缺加分","有任一張都加分","#0e7c86")+
+  arrow(300,67,260,120)+arrow(530,67,470,120)+arrow(310,148,345,148),"證照地圖"),
+osi:()=>svg(640,250, ["7 應用層 HTTP／DNS","6 表現層 加密編碼","5 會議層 連線管理","4 傳輸層 TCP／UDP","3 網路層 IP 路由","2 資料鏈結層 MAC／交換器","1 實體層 線材訊號"].map((t,i)=>
+  `<rect x="${90+i*16}" y="${8+i*34}" width="380" height="28" rx="8" fill="${["#a11c5e","#b45309","#5b4bc4","#0b6e63","#0e7c86","#2a7f9e","#4c656b"][i]}"/>`+
+  `<text x="${105+i*16}" y="${27+i*34}" fill="#fff" font-weight="900" font-size="13">${t}</text>`).join("")+
+  `<text x="560" y="60" font-size="13" font-weight="900" fill="#4c656b">寄出：</text><text x="560" y="82" font-size="13" font-weight="900" fill="#4c656b">上→下打包</text>`+
+  `<text x="560" y="180" font-size="13" font-weight="900" fill="#4c656b">收到：</text><text x="560" y="202" font-size="13" font-weight="900" fill="#4c656b">下→上拆包</text>`,"OSI 七層圖"),
+os:()=>svg(640,210, box(240,75,160,62,"作業系統","大管家","#5b4bc4")+
+  box(15,15,150,50,"行程／執行緒","誰在跑","#0e7c86")+box(15,145,150,50,"記憶體管理","分房間","#b45309")+
+  box(475,15,150,50,"檔案系統權限","誰能開門","#0b6e63")+box(475,145,150,50,"更新與備份","保命招","#a11c5e")+
+  arrow(165,40,240,90)+arrow(165,170,240,122)+arrow(400,90,475,40)+arrow(400,122,475,170),"作業系統示意圖"),
+sec:()=>svg(640,210, box(245,75,150,62,"資訊安全","CIA 三角","#a11c5e")+
+  box(15,15,150,52,"機密性 C","不被偷看","#0b6e63")+box(15,145,150,52,"完整性 I","不被竄改","#0e7c86")+
+  box(475,15,150,52,"可用性 A","隨時能用","#b45309")+box(475,145,150,52,"縱深防禦","層層設防","#5b4bc4")+
+  arrow(165,41,245,90)+arrow(165,171,245,122)+arrow(395,90,475,41)+arrow(395,122,475,171),"資訊安全 CIA 圖"),
+ocp:()=>svg(640,220, box(15,82,140,56,"開發者","oc apply","#0e7c86")+
+  arrow(155,110,225,110)+box(230,72,170,76,"OpenShift 平台","排程＋自我修復","#a11c5e")+
+  arrow(400,92,475,45)+arrow(400,128,475,168)+
+  box(480,18,145,52,"Pod × N","容器群","#0b6e63")+box(480,145,145,52,"Route 對外","HTTPS 入口","#5b4bc4"),"OpenShift 示意圖"),
+work:()=>svg(640,200, box(15,72,150,56,"08:00 到班","輪早班","#b45309")+
+  arrow(165,100,235,100)+box(240,66,170,68,"系統巡檢","看監控告警","#0b6e63")+
+  arrow(410,100,480,100)+box(485,72,140,56,"異常處理","加班支援","#a11c5e")+
+  `<text x="320" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#4c656b">台北工作・需配合加班・輪早班 08:00 到班</text>`,"工作條件示意圖")
+};
+
+/* ---------- 心智圖產生器 ---------- */
+function mindMap(center,branches,w,h){
+  w=w||900; h=h||430;
+  const cx=w/2, cy=h/2, colors=["#0b6e63","#b45309","#5b4bc4","#a11c5e","#0e7c86","#2a7f9e"];
+  let s="";
+  branches.forEach((b,i)=>{
+    const ang=(i/branches.length)*Math.PI*2-Math.PI/2;
+    const bx=cx+Math.cos(ang)*(w*0.30), by=cy+Math.sin(ang)*(h*0.34);
+    const col=colors[i%colors.length];
+    s+=`<path d="M${cx},${cy} Q${(cx+bx)/2},${(cy+by)/2-18} ${bx},${by}" fill="none" stroke="${col}" stroke-width="3.5"/>`;
+    (b.kids||[]).forEach((k,j)=>{
+      const ka=ang+(j-((b.kids.length-1)/2))*0.42;
+      const kx=bx+Math.cos(ka)*(w*0.135), ky=by+Math.sin(ka)*(h*0.20);
+      s+=`<path d="M${bx},${by} Q${(bx+kx)/2},${(by+ky)/2} ${kx},${ky}" fill="none" stroke="${col}" stroke-width="1.8" opacity=".65"/>`;
+      s+=`<g><rect x="${kx-58}" y="${ky-15}" width="116" height="30" rx="15" fill="${col}" opacity=".16"/>`+
+         `<text x="${kx}" y="${ky+5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">${k}</text></g>`;
+    });
+    s+=`<g><rect x="${bx-72}" y="${by-21}" width="144" height="42" rx="21" fill="${col}"/>`+
+       `<text x="${bx}" y="${by+6}" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">${b.t}</text></g>`;
+  });
+  s+=`<g><circle cx="${cx}" cy="${cy}" r="58" fill="#053b36"/><circle cx="${cx}" cy="${cy}" r="58" fill="none" stroke="#3ec6a8" stroke-width="3"/>`+
+     `<text x="${cx}" y="${cy-2}" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">${center[0]}</text>`+
+     `<text x="${cx}" y="${cy+20}" text-anchor="middle" fill="#a7e8d8" font-size="12" font-weight="700">${center[1]||""}</text></g>`;
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="心智圖" style="color:var(--ink)">${s}</svg>`;
+}
+$("#bigMind").innerHTML=mindMap(["網路系統管理","10 名・58,100"],[
+  {t:"必要經歷二選一",kids:["A 系統管理2年","B 資安防禦2年","年資證明"]},
+  {t:"路徑A 系統管理",kids:["Cisco 交換器","Win Server AD","DNS／WSUS","Linux"]},
+  {t:"路徑B 資安防禦",kids:["防火牆","WAF","EDR／防毒"]},
+  {t:"加分 6 項",kids:["架構設計","專案管理","雲微服務","微軟證照","資安證照","OpenShift"]},
+  {t:"筆試三科",kids:["網路概論","作業系統管理","資訊安全"]},
+  {t:"工作條件",kids:["台北","輪早班08:00","配合加班"]}
+]);
+
+/* ---------- 模組資料 ---------- */
+const CAT={need:["必要技能","b-need"],bonus:["加分技能","b-bonus"],exam:["筆試科目","b-exam"],work:["工作條件","b-work"]};
+const M=[
+{id:1,cat:"need",diag:"gate",title:"學歷門檻與資格總覽",sub:"先確認進得了門，再拚技能。四類共同門檻，本類再加經歷二選一。",
+meta:["資訊科系 或 450 小時證書","年齡性別兵役不限","免報名費"],
+metaphor:"像進大樓的門禁卡：資訊科系是員工證，450 小時職訓證書是訪客證，兩張有一張就能進門；進門之後還要看你走哪條走廊（經歷二選一）。",
+mantra:"「科系或證書，先進門再說」",mantraNote:"資訊相關科系畢業直接符合；非資訊科系要有勞動部 450 小時以上資訊職訓結訓證書。",
+pts:["門檻二選一：資訊相關科系畢業，或非相關科系＋勞動部 450 小時以上資訊職訓結訓證書。","本類加碼：系統管理或資安防禦經歷 2 年以上（模組 2 詳解），書面審查看年資證明。","年齡、性別、兵役不限；免報名費，報名到 1 月 6 日 17:00。","時程：1 月 9 日筆試、1 月 16 日口試、1 月 20 日放榜。"],
+steps:["核對學歷：科系名稱是否屬資訊相關；不是就備妥 450 小時結訓證書影本。","核對經歷：選路徑 A 或 B，準備 2 年年資證明（在職證明／勞保投保紀錄）。","線上報名並上傳證明文件，截圖留存報名成功畫面。","筆試前一週印准考證、確認考場與交通。"],
+table:[["項目","本類要求"],["名額／起薪","10 名／58,100 元"],["學歷","資訊科系，或非資訊科系＋450 小時職訓證書"],["經歷","系統管理 2 年 或 資安防禦 2 年（二選一）"],["筆試","網路概論、作業系統管理、資訊安全（是非＋選擇）"],["工作地點","台北，需加班、輪早班 08:00 到班"]],
+code:{t:"報名前自我檢查清單（逐行對照）",lines:[["學歷證書影本","# 科系或 450 小時證書，二選一備妥"],["年資證明","# 路徑 A 或 B，滿 2 年的證明文件"],["身分證件","# 報名與考試當天都要帶"],["准考證","# 筆試前列印，確認考場位置"]]},
+warn:["最常見的落榜原因不是考不好，是證明文件不齊被書面審查刷掉。文件先備齊，再拚讀書。"],
+tip:"口試必問：「為什麼想來信保基金？」先準備 30 秒版本：金融機構穩定、系統規模大、能長期深耕網路與資安。",
+quiz:{q:"非資訊科系畢業，要報考本類，學歷門檻怎麼過？",opts:["不用任何證明，直接報名","勞動部 450 小時以上資訊職訓結訓證書","考過 CCNA 就可以","有 2 年經歷就自動符合學歷"],ans:1,why:"簡章規定：非資訊相關科系需加勞動部 450 小時以上資訊職訓結訓證書。證照是加分，不能替代學歷門檻。"},
+cards:[["學歷門檻口訣？","科系或證書，先進門再說"],["450 小時是什麼？","勞動部資訊職訓結訓證書，非資訊科系必備"],["本類名額與起薪？","10 名、58,100 元，四類名額最多"]],
+mind:["學歷門檻","經歷二選一","時程","文件"]},
+
+{id:2,cat:"need",diag:"paths",title:"必要經歷二選一：選對你的路",sub:"路徑 A 系統管理 vs 路徑 B 資安防禦，兩條都通向同一扇門，選證據最強的那條。",
+meta:["各需 2 年以上","書面審查看證明","選證據強的"],
+metaphor:"像登山兩條步道：A 是「顧機房」步道（交換器、伺服器、Linux），B 是「守城門」步道（防火牆、WAF、EDR）。山頂一樣，選你走過、拿得出照片（年資證明）的那條。",
+mantra:"「A 顧機房、B 守城門，證據說話」",mantraNote:"A：Cisco 交換器／Windows Server／Linux 管理 2 年。B：防火牆／WAF／EDR／防毒管理 2 年。",
+pts:["路徑 A：Cisco 交換器、Windows Server（含 AD／DNS／WSUS）、Linux 系統管理經驗 2 年以上。","路徑 B：資安防禦系統管理 2 年以上，含防火牆、WAF、EDR、防毒軟體。","兩條路都要附年資證明；經歷描述要寫出實際操作的設備與工作，不要只寫職稱。","就算選 A，筆試照考資訊安全；就算選 B，筆試照考作業系統管理——兩邊都要學。"],
+steps:["盤點過去 2 年實際操作過的設備與系統，列清單。","對照 A／B 哪邊證據較完整（證明文件、專案紀錄）。","履歷經歷欄用「動詞＋設備＋成果」寫法：例「管理 Cisco 交換器 VLAN 劃分，支援 300 人辦公網路」。","口試準備一個故障排除故事：症狀→判斷→處理→預防。"],
+table:[["","路徑 A 系統管理","路徑 B 資安防禦"],["核心設備","Cisco 交換器、Windows Server、Linux","防火牆、WAF、EDR、防毒"],["日常工作","帳號、更新、網路暢通","規則、告警、事件處理"],["對應模組","3、4、5、6、7","8、9、10"],["筆試重點","作業系統管理","資訊安全"]],
+code:{t:"履歷經歷寫法範例（逐行拆解）",lines:[["管理 Cisco Catalyst 交換器","# 寫出設備品牌型號，證明真碰過"],["劃分 VLAN 隔離財務與業務網段","# 寫出做了什麼技術決策"],["支援 300 人辦公網路穩定運作","# 寫出規模與成果，數字最有說服力"],["處理 AD 帳號與 WSUS 更新派送","# 對應簡章關鍵字 AD、WSUS"]]},
+warn:["不要誇大沒碰過的設備，口試一問細節就穿幫。誠實寫實際經驗，再用本頁把觀念補齊。"],
+tip:"書面審查先看關鍵字：履歷裡要有簡章原詞（Cisco、Windows Server、Linux 或防火牆、WAF、EDR），讓審查者一眼對上。",
+quiz:{q:"下列哪一項屬於路徑 B 資安防禦的經歷？",opts:["管理 AD 帳號權限","維護 WAF 規則阻擋 SQL 注入","派送 WSUS 更新","劃分交換器 VLAN"],ans:1,why:"WAF 是網站應用程式防火牆，屬資安防禦系統；其餘三項都是路徑 A 系統管理。"},
+cards:[["路徑 A 是什麼？","Cisco／Windows Server／Linux 管理 2 年"],["路徑 B 是什麼？","防火牆／WAF／EDR／防毒管理 2 年"],["選路原則？","證據最完整、證明拿得出的那條"]],
+mind:["路徑A","路徑B","年資證明","履歷寫法"]},
+
+{id:3,cat:"need",diag:"switch",title:"Cisco 交換器與 VLAN",sub:"路徑 A 核心：讓全公司電腦互連，又把不同部門隔開。",
+meta:["路徑 A","VLAN 分區","Trunk 主幹"],
+metaphor:"交換器像大樓的總機房：每支分機（電腦）接一條線進來，總機記住誰在哪個孔，電話只轉給正確的人，不會全樓廣播。VLAN 是把大樓切成幾個互不串門的樓層：財務部和業務部共用同一台總機，卻聽不到彼此電話。",
+mantra:"「交換認 MAC、VLAN 切樓層、Trunk 走主幹」",mantraNote:"交換器看 MAC 位址轉送；VLAN 把一台交換器切成多個虛擬網路；Trunk 是交換器之間同時載送多個 VLAN 的主幹線。",
+pts:["交換器（Switch）工作在 OSI 第 2 層，依 MAC 位址把封包只送給目標電腦。","VLAN 把實體網路切成邏輯分區：不同 VLAN 預設互不通，要靠第 3 層設備（路由器／L3 交換器）轉送。","Access Port 接一般電腦，只屬一個 VLAN；Trunk Port 接交換器之間，帶標籤（802.1Q）載送多個 VLAN。","STP（生成樹）防止線路成環造成廣播風暴；Port Security 限制每個孔能接的 MAC 數量。"],
+steps:["先規劃 VLAN 編號表：例 VLAN 10 財務、20 業務、30 伺服器。","建立 VLAN 並命名，方便日後維護。","把接電腦的孔設為 Access 並指定 VLAN。","交換器之間設 Trunk，確認兩端允許的 VLAN 一致。","用 show vlan brief 與 ping 驗證分區是否正確。"],
+table:[["名詞","白話意思","考點"],["MAC 位址","網卡的身分證號","第 2 層轉送依據"],["VLAN","虛擬分區樓層","不同 VLAN 需 L3 互通"],["Access／Trunk","單一樓層孔／主幹孔","802.1Q 標籤"],["STP","防環路機制","避免廣播風暴"]],
+code:{t:"Cisco IOS 基本設定（逐行註解）",lines:[["enable","# 進入特權模式，像取得管理員鑰匙"],["configure terminal","# 進入全域設定模式"],["vlan 10","# 建立 VLAN 10"],[" name Finance","# 命名為財務部，方便辨識"],["interface gigabitEthernet0/1","# 選第 1 個網路孔"],[" switchport mode access","# 設為接電腦的 Access 孔"],[" switchport access vlan 10","# 把這個孔劃給財務部 VLAN"],["interface gigabitEthernet0/24","# 選連到另一台交換器的孔"],[" switchport mode trunk","# 設為主幹，同時載送多個 VLAN"],["show vlan brief","# 檢查所有 VLAN 與孔位對應"]]},
+warn:["Trunk 兩端設定不一致（例如一邊 Access 一邊 Trunk）是最常見的斷線原因；改設定前先備份 running-config。"],
+tip:"是非題愛考：「同一 VLAN 內的電腦需要路由器才能互通」——錯，同 VLAN 直接通，不同 VLAN 才需要第 3 層。",
+quiz:{q:"財務部（VLAN 10）與業務部（VLAN 20）的電腦要互通，需要什麼？",opts:["什麼都不用，直接通","第 3 層設備（路由器或 L3 交換器）轉送","把兩台交換器重開機","改用同一條網路線"],ans:1,why:"VLAN 是邏輯隔離，不同 VLAN 之間必須經第 3 層（IP 路由）才能互通，這正是分區的安全目的。"},
+cards:[["交換器看什麼轉送？","MAC 位址（第 2 層）"],["Trunk 是什麼？","同時載送多個 VLAN 的主幹孔，802.1Q 標籤"],["STP 防什麼？","線路成環造成的廣播風暴"]],
+mind:["MAC轉送","VLAN分區","Trunk主幹","STP防環"]},
+
+{id:4,cat:"need",diag:"ad",title:"Windows Server 與 AD 網域",sub:"路徑 A 核心：全公司帳號、權限、規定的總管家。",
+meta:["路徑 A","AD DS","GPO 群組原則"],
+metaphor:"AD（Active Directory）像公司人事總管：每個員工一張識別證（帳號），部門名冊（群組）決定能進哪些房間（權限），公司規章（群組原則 GPO）一次公告全公司自動遵守——密碼長度、螢幕鎖定時間都由它管。",
+mantra:"「AD 管人、群組分權、GPO 立規矩」",mantraNote:"帳號管身分、群組管權限、群組原則管全公司電腦的統一設定。",
+pts:["AD DS 是目錄服務：集中管理使用者、電腦、群組帳號，一次登入全網通行。","OU（組織單位）像部門資料夾，把帳號分組管理，GPO 套在 OU 上一次生效。","權限原則：給群組權限，不要給個人——員工異動只改群組成員，不用到處改權限。","Kerberos 是 AD 的登入驗證協定；網域控制站（DC）通常至少兩台互相備援。"],
+steps:["新員工到職：在對應 OU 建立帳號，加入部門群組。","設定初始密碼並勾選「下次登入須變更」。","離職：先停用帳號（不要馬上刪），確認無資料遺留再刪除。","GPO 變更先在測試 OU 試行，確認無誤再套用到全公司。"],
+table:[["元件","白話","例子"],["使用者帳號","識別證","wang.xiaoming"],["群組","部門名冊","Finance-Users"],["OU","部門資料夾","台北總公司／財務部"],["GPO","公司規章","密碼至少 12 碼、閒置 10 分鐘鎖屏"]],
+code:{t:"PowerShell 管理 AD（逐行註解）",lines:[["New-ADUser -Name \"王小明\"","# 建立新使用者帳號"],["  -SamAccountName \"wang.xm\"","# 設定登入帳號名稱"],["  -Path \"OU=Finance,DC=corp,DC=local\"","# 放進財務部 OU 資料夾"],["  -Enabled $true","# 啟用帳號"],["Add-ADGroupMember Finance-Users wang.xm","# 加入財務部群組，權限自動跟著來"],["Disable-ADUser wang.xm","# 離職先停用，不要直接刪除"]]},
+warn:["直接給個人資料夾權限，久了沒人知道誰能看什麼。永遠用群組授權，稽核才查得清。"],
+tip:"選擇題愛考 GPO 套用順序：本機→站台→網域→OU（LSDOU），越後面優先權越高。",
+quiz:{q:"管理權限的正確做法是？",opts:["逐一給每個員工個人權限","給群組權限，員工加入群組即取得","全部給管理員權限最方便","不用管權限，反正都是同事"],ans:1,why:"群組授權是 AD 管理鐵則：異動只改成員名單，權限一目了然、稽核查得清。"},
+cards:[["AD 三寶口訣？","AD 管人、群組分權、GPO 立規矩"],["GPO 順序？","本機→站台→網域→OU，後者優先"],["離職帳號怎麼處理？","先停用，確認後再刪除"]],
+mind:["帳號","群組權限","OU分類","GPO規矩"]},
+
+{id:5,cat:"need",diag:"dns",title:"DNS 名稱解析",sub:"路徑 A 核心：把好記的名字翻譯成電腦用的 IP 位址。",
+meta:["路徑 A","A／CNAME／MX 紀錄","UDP 53"],
+metaphor:"DNS 是網路的電話簿：你記得「信保基金官網」這個名字，電話簿幫你查出號碼（IP 位址），電腦再照號碼撥過去。電話簿壞了，網站明明活著你也找不到——這是機房最常見的假性斷線。",
+mantra:"「DNS 是電話簿，A 查號碼、MX 查郵差」",mantraNote:"A 紀錄：名字→IPv4；AAAA：名字→IPv6；CNAME：別名；MX：郵件伺服器；PTR：用 IP 反查名字。",
+pts:["DNS 主要用 UDP 53 埠查詢；區域傳輸（Zone Transfer）用 TCP 53。","紀錄類型：A（IPv4）、AAAA（IPv6）、CNAME（別名）、MX（郵件）、TXT（驗證文字）、PTR（反向查詢）。","TTL 是快取存活時間：改紀錄前先調低 TTL，生效才快。","內部 DNS 解析公司內部主機名，外部 DNS 對全世界公告官網位址，兩者要分開管。"],
+steps:["使用者說網站打不開：先 ping IP 通不通，再 nslookup 查名字。","IP 通、名字不通＝DNS 問題；兩個都不通＝網路或主機問題。","新增服務：建 A 紀錄指向伺服器 IP，別名用 CNAME 指到主紀錄。","改 IP 前一天先把 TTL 調到 300 秒，改完再調回來。"],
+table:[["紀錄","用途","例子"],["A","名字→IPv4","www → 203.0.113.10"],["AAAA","名字→IPv6","www → 2001:db8::10"],["CNAME","別名→正名","web → www"],["MX","郵件伺服器","mail.corp.example"],["PTR","IP→名字（反查）","10.113.0.203.in-addr.arpa"]],
+code:{t:"DNS 查詢指令（逐行註解）",lines:[["nslookup www.example.com","# 查這個名字對應的 IP"],["nslookup -type=mx example.com","# 查郵件伺服器紀錄"],["ipconfig /flushdns","# 清掉本機快取，改紀錄後必做"],["ping 203.0.113.10","# 直接測 IP，區分是 DNS 還是網路問題"]]},
+warn:["改 DNS 紀錄忘了 TTL，使用者會用到舊 IP 好幾小時。先降 TTL、再改紀錄、後驗證，是標準流程。"],
+tip:"是非題陷阱：「DNS 只用 UDP」——錯，查詢用 UDP，區域傳輸與大回應會用 TCP。",
+quiz:{q:"網站 IP 直接連得上、用名字連不上，最可能是？",opts:["伺服器壞了","DNS 解析出問題","網路線被拔掉","瀏覽器版本太舊"],ans:1,why:"IP 通代表網路與主機正常，名字不通就是電話簿（DNS）查不到或查錯。"},
+cards:[["DNS 口訣？","DNS 是電話簿，A 查號碼、MX 查郵差"],["DNS 用哪個埠？","UDP 53 查詢、TCP 53 區域傳輸"],["改紀錄前先做什麼？","調低 TTL"]],
+mind:["A紀錄","MX郵件","TTL快取","除錯流程"]},
+
+{id:6,cat:"need",diag:"wsus",title:"WSUS 更新管理",sub:"路徑 A 核心：Windows 更新先在公司內部驗貨，再統一發放。",
+meta:["路徑 A","先測再發","分組核准"],
+metaphor:"WSUS 像公司藥房：微軟每月寄來新藥（更新），藥房先拿幾台測試機試吃，沒副作用再分批發給全公司。沒有藥房，每台電腦自己上網抓藥，中毒的更新一來全公司一起倒。",
+mantra:"「WSUS 先測再發、分批核准」",mantraNote:"測試群先裝→觀察無災情→正式群分批核准→伺服器在維護時段裝。",
+pts:["WSUS 集中下載微軟更新，內部電腦向 WSUS 抓，不用每台連外網，省頻寬又可控管。","電腦分組：測試群、一般辦公群、伺服器群，核准節奏不同。","更新分類：安全性更新優先，功能更新先評估相容性。","配合 GPO 指定 WSUS 位址與安裝時段，避免上班時間重開機。"],
+steps:["每月 Patch Tuesday 後同步更新清單。","先核准給測試群，觀察 3–7 天有無異常。","無災情再分批核准辦公群，伺服器排維護窗口。","看 WSUS 報表追未安裝的電腦，逐台處理。"],
+table:[["群組","核准時機","理由"],["測試群","第一天","先踩雷"],["辦公電腦","測試後 3–7 天","確認穩定"],["伺服器","維護時段","避免服務中斷"]],
+code:{t:"WSUS 管理要點（逐行註解）",lines:[["同步更新","# 從微軟抓最新更新清單到 WSUS"],["核准給測試群","# 少數電腦先裝，觀察副作用"],["查看安裝報表","# 誰裝了、誰失敗，一目了然"],["分批核准正式群","# 確認安全後擴大發放"],["清理過期更新","# 定期清磁碟，避免 WSUS 爆掉"]]},
+warn:["全部電腦同時核准同時重開機，是機房大忌。分批、分時段，是更新管理的紀律。"],
+tip:"口試題：「更新把系統弄壞怎麼辦？」答：測試群先行、備份與快照、WSUS 可撤銷核准並移除更新。",
+quiz:{q:"WSUS 的核心價值是？",opts:["讓更新下載更快而已","集中控管：先測試、再分批核准發放","取代防毒軟體","讓電腦不用重開機"],ans:1,why:"WSUS 的價值在控管節奏：測試、分組、核准、報表，避免壞更新一次打倒全公司。"},
+cards:[["WSUS 口訣？","先測再發、分批核准"],["更新分組順序？","測試群→辦公群→伺服器維護時段"],["Patch Tuesday 是？","微軟每月第二個星期二發佈更新"]],
+mind:["集中下載","測試群","分批核准","報表追蹤"]},
+
+{id:7,cat:"need",diag:"linux",title:"Linux 系統管理",sub:"路徑 A 核心：伺服器界的主力，穩定、免費、指令說了算。",
+meta:["路徑 A","SSH 22","權限 rwx"],
+metaphor:"Linux 像一台手排貨車：沒有花俏儀表板，但耐操、省油、什麼路都能跑。管理員坐在遠端用文字指令（SSH）遙控它，一行指令頂十次滑鼠點擊，還能寫成腳本自動執行。",
+mantra:"「SSH 遠端進、rwx 分權限、log 查真相」",mantraNote:"SSH 安全遠端登入；rwx＝讀寫執行三種權限；出事先看日誌 log。",
+pts:["檔案權限 rwx 分三組：擁有者、群組、其他人；數字表示法 r=4、w=2、x=1，755＝自己全權、別人讀加執行。","systemd 管服務：systemctl start／stop／enable（開機自動啟動）。","SSH 用 22 埠，建議金鑰登入、停用密碼登入、改預設埠降低掃描。","常用指令：ls、cd、cp、mv、rm、grep、tail -f 看即時日誌、df -h 看磁碟、top 看效能。"],
+steps:["登入後先看狀態：uptime、df -h、free -m、top。","改設定前備份：cp 設定檔 設定檔.bak。","改完重啟服務並看 log 確認無錯誤。","重要操作寫成腳本＋排程（cron），不要靠人記得。"],
+table:[["指令","做什麼","口訣"],["ls -la","列檔案含隱藏檔","先看有什麼"],["chmod 755","設權限","7 自己、5 別人"],["systemctl status","看服務狀態","先看再動"],["tail -f log","即時看日誌","出事查真相"],["df -h","看磁碟空間","滿了就出事"]],
+code:{t:"Linux 日常指令（逐行註解）",lines:[["ssh admin@192.168.1.10","# 用 SSH 安全登入伺服器"],["df -h","# 看磁碟剩多少，滿了服務會掛"],["free -m","# 看記憶體用量"],["systemctl status nginx","# 看網站服務是否正常運行"],["tail -f /var/log/syslog","# 即時追蹤系統日誌"],["chmod 750 script.sh","# 擁有者全權、群組讀加執行、別人無權"],["crontab -e","# 設定排程，例：每天半夜備份"]]},
+warn:["rm -rf 是刪除不回收的指令，下手前先 pwd 確認位置、先 ls 看清目標。權限 777 全開等於大門敞開，禁止。"],
+tip:"選擇題必考權限換算：rwx=7、r-x=5、r--=4。看到 644 就知道：自己讀寫、別人唯讀。",
+quiz:{q:"檔案權限 755 代表什麼？",opts:["所有人都能寫入","擁有者讀寫執行，群組與其他人讀加執行","只有擁有者能讀","檔案被鎖定"],ans:1,why:"7=rwx（4+2+1），5=r-x（4+1）。755 是程式與目錄最常見的權限。"},
+cards:[["Linux 口訣？","SSH 遠端進、rwx 分權限、log 查真相"],["權限數字怎麼算？","r=4、w=2、x=1，相加"],["看即時日誌？","tail -f"]],
+mind:["SSH登入","rwx權限","systemd服務","log日誌"]},
+
+{id:8,cat:"need",diag:"fw",title:"防火牆管理",sub:"路徑 B 核心：公司網路大門的警衛，逐條檢查誰能進出。",
+meta:["路徑 B","規則由上而下","預設拒絕"],
+metaphor:"防火牆是大樓警衛，手上有一本名單（規則表）：來客逐條對名單，第一條符合就決定放行或擋下；名單上沒有的，一律不准進（預設拒絕）。名單順序寫錯，該擋的放進來、該放的擋在外。",
+mantra:"「上先贏、尾全擋、最小權限」",mantraNote:"規則由上而下比對、第一條符合就執行；最後預設拒絕；只開必要埠口。",
+pts:["封包過濾看五元組：來源 IP、目的 IP、來源埠、目的埠、協定。","狀態檢測（Stateful）：記得連線狀態，回程封包自動放行，不用另外開規則。","DMZ 隔離區：對外伺服器放 DMZ，就算被攻陷也進不了內部網路。","常見埠：80 HTTP、443 HTTPS、22 SSH、3389 RDP、53 DNS、25 SMTP。"],
+steps:["申請開通先問：誰要連、連去哪、哪個埠、為什麼。","規則寫越精確越好：指定來源網段，不要 any to any。","新規則放在正確位置，檢查會不會被上面的規則先攔截。","定期稽核規則表，移除過期與無人使用的規則。"],
+table:[["埠","服務","管理要點"],["443","HTTPS","對外網站主要入口"],["22","SSH","限管理網段來源"],["3389","RDP 遠端桌面","絕不直接對外開放"],["53","DNS","只允許指定 DNS 伺服器"]],
+code:{t:"防火牆規則範例（逐行註解）",lines:[["ALLOW 192.168.1.0/24 -> any :443","# 辦公網段可上 HTTPS 網站"],["ALLOW 10.0.0.5 -> 10.0.0.10 :22","# 只有跳板機可 SSH 進伺服器"],["DENY any -> any :3389","# 全面禁止 RDP 從外部連入"],["DENY any -> any :any","# 最後預設拒絕，沒寫的就是不准"]]},
+warn:["為了方便開 any-any 等於把警衛撤掉。RDP 3389 直接對外是勒索軟體最愛的入口，絕對禁止。"],
+tip:"是非題：「防火牆規則由下而上比對」——錯，由上而下、第一條符合就決定。去實作台 3 親手驗證。",
+quiz:{q:"防火牆規則比對的正確順序是？",opts:["由下而上","由上而下，第一條符合就執行","最嚴格的優先","隨機比對"],ans:1,why:"由上而下逐條比對，第一條符合即決定放行或阻擋，所以順序就是安全設計的一部分。"},
+cards:[["防火牆口訣？","上先贏、尾全擋、最小權限"],["DMZ 是什麼？","對外伺服器的隔離區，被攻陷不波及內網"],["3389 為何危險？","RDP 對外開放是勒索入侵熱門入口"]],
+mind:["五元組","規則順序","DMZ隔離","預設拒絕"]},
+
+{id:9,cat:"need",diag:"waf",title:"WAF 網站應用程式防火牆",sub:"路徑 B 核心：專門看懂網站請求內容的保鑣。",
+meta:["路徑 B","防 SQL 注入／XSS","OWASP Top 10"],
+metaphor:"一般防火牆只看信封（IP 與埠），WAF 會拆開信看內容：這封請求裡藏了「把資料庫全倒出來」的 SQL 注入字串，WAF 當場攔下。網站是金融機構的門面，WAF 是站在門口逐一檢查訪客口袋的保鑣。",
+mantra:"「防火牆看信封、WAF 看內容」",mantraNote:"WAF 檢查 HTTP 請求內容，攔截 SQL 注入、XSS、惡意上傳等網站攻擊。",
+pts:["WAF 工作在應用層（第 7 層），解析 HTTP 方法、URL、參數、Cookie。","主要防禦：SQL 注入、跨站腳本 XSS、檔案上傳攻擊、暴力登入、爬蟲濫用。","運作模式：偵測模式先記錄不攔截（調校誤判），確認後切換阻擋模式。","規則集常以 OWASP Core Rule Set 為基礎，再依自家網站調整白名單。"],
+steps:["上線先開偵測模式，觀察一週誤判清單。","把正常業務請求加入白名單（指定 URL 與參數）。","切換阻擋模式，告警串接通知管道。","每月檢視攔截報表，更新規則與威脅情報。"],
+table:[["攻擊","長相","WAF 怎麼擋"],["SQL 注入","參數含 ' OR 1=1 --","特徵比對攔截"],["XSS","參數含 script 標籤","編碼檢測攔截"],["暴力登入","同 IP 高頻試密碼","速率限制＋封鎖"],["惡意上傳","上傳 .php/.jsp 檔案","副檔名與內容檢查"]],
+code:{t:"WAF 攔截紀錄範例（逐行註解）",lines:[["[BLOCK] 203.0.113.99","# 攻擊來源 IP"],["GET /login?id=1' OR '1'='1","# 參數藏 SQL 注入字串"],["rule: SQLi-942100","# 命中的規則編號"],["action: blocked + alert","# 已阻擋並發出告警"]]},
+warn:["WAF 不是萬靈丹：程式本身的漏洞還是要修。WAF 是縱深防禦的一層，不能取代安全開發。"],
+tip:"選擇題愛分：防火牆（L3/L4 看 IP 埠）vs WAF（L7 看 HTTP 內容）。記口訣就不會錯。",
+quiz:{q:"WAF 與一般防火牆最大的差別是？",opts:["WAF 比較便宜","WAF 檢查 HTTP 內容，能擋 SQL 注入","WAF 不需要設定","防火牆只能用在小公司"],ans:1,why:"WAF 在應用層解析請求內容；一般防火牆主要看 IP 與連接埠，看不懂注入字串。"},
+cards:[["WAF 口訣？","防火牆看信封、WAF 看內容"],["WAF 防哪兩大攻擊？","SQL 注入、XSS"],["上線流程？","先偵測調校，再切阻擋"]],
+mind:["看HTTP內容","擋注入XSS","偵測先行","白名單調校"]},
+
+{id:10,cat:"need",diag:"edr",title:"EDR 與防毒管理",sub:"路徑 B 核心：每台電腦的貼身保鑣加行車紀錄器。",
+meta:["路徑 B","行為偵測","主機隔離"],
+metaphor:"傳統防毒像門口貼的通緝犯照片牆：只認得見過的壞人。EDR 像貼身保鑣加行車紀錄器：盯著每個程式的行為——突然大量加密檔案？立刻制止、隔離這台電腦，還能回放全程查清怎麼進來的。",
+mantra:"「防毒認臉、EDR 看行為」",mantraNote:"防毒靠病毒特徵碼；EDR 監控行為，能偵測未知威脅、隔離主機、還原事件全程。",
+pts:["防毒（AV）：特徵碼比對已知病毒，輕量但擋不住全新變種。","EDR：持續記錄程序、檔案、網路行為，異常即告警；可遠端隔離主機、終止程序。","勒索防護：偵測大量檔案加密行為，自動阻擋並保留還原點。","主控台管理：全公司安裝率、病毒碼版本、未處理告警，每天巡檢。"],
+steps:["確認全公司電腦都裝了代理程式（Agent），安裝率 100%。","告警分級：高風險立即隔離主機再調查，低風險排程處理。","調查事件時間軸：哪個檔案、哪個程序、連去哪個 IP。","處理後更新政策，把攻擊特徵加入封鎖清單。"],
+table:[["","傳統防毒","EDR"],["偵測方式","特徵碼認臉","行為分析"],["未知病毒","擋不住","有機會攔截"],["事件調查","只有結果","完整時間軸回放"],["主機隔離","通常沒有","一鍵隔離"]],
+code:{t:"EDR 告警處理範例（逐行註解）",lines:[["[ALERT] PC-FIN-023 大量檔案被加密","# 勒索行為特徵出現"],["action: isolate host","# 先隔離主機，阻止擴散"],["kill process: unknown.exe","# 終止惡意程序"],["timeline: 09:12 開啟釣魚附件","# 回放事件，找出感染源頭"],["report: 通報資安窗口","# 依事件流程通報與紀錄"]]},
+warn:["隔離主機前先想清楚：隔離會斷該電腦所有網路，正在跑重要作業的電腦要先通知使用者——但勒索擴散時，先隔離再說。"],
+tip:"口試題：「防毒和 EDR 差在哪？」一句話：防毒認臉、EDR 看行為，EDR 還能隔離與回放調查。",
+quiz:{q:"EDR 相比傳統防毒的關鍵優勢是？",opts:["比較不佔資源","行為偵測＋主機隔離＋事件回放","不用更新","可以取代防火牆"],ans:1,why:"EDR 監控行為而非只認特徵碼，並提供隔離與調查能力，是現代端點防護主力。"},
+cards:[["EDR 口訣？","防毒認臉、EDR 看行為"],["勒索告警第一步？","隔離主機阻止擴散"],["Agent 安裝率目標？","100%，沒裝的電腦是破口"]],
+mind:["行為偵測","主機隔離","事件回放","安裝率巡檢"]}
+];
+
+M.push(
+{id:11,cat:"bonus",diag:"arch",title:"加分 1｜網路架構設計",sub:"不只是接線，要設計出又快、又穩、又安全的整體藍圖。",
+meta:["加分技能","分區隔離","備援設計"],
+metaphor:"架構設計像都市規劃：住宅區、商業區、工業區分開（網路分區），主幹道要雙線備援（一條斷了走另一條），每個路口裝監視器（監控告警）。規劃得好，城市十年不塞車；規劃得爛，天天修路。",
+mantra:"「分區、備援、監控」",mantraNote:"分區隔離降風險、備援線路保暢通、監控告警早發現——架構設計三原則。",
+pts:["分層設計：核心層高速轉送、匯聚層做政策、存取層接終端設備。","分區隔離：辦公區、伺服器區、DMZ、管理區分開，跨區經防火牆管制。","備援：雙核心交換器、雙線路、HSRP/VRRP 閘道備援，單點故障不中斷。","容量規劃：依人數與流量估頻寬，預留成長空間；全程監控流量與告警。"],
+steps:["盤點需求：人數、設備、應用、流量、安全等級。","畫架構圖：分區、線路、備援、IP 網段規劃表。","設備選型與成本估算，寫成提案文件。","建置後壓測與故障演練：拔一條線看是否自動切換。"],
+table:[["原則","做法","防什麼"],["分區","VLAN＋防火牆跨區管制","病毒橫向擴散"],["備援","雙設備、雙線路、VRRP","單點故障斷線"],["監控","SNMP／NetFlow／告警","問題晚發現"]],
+code:{t:"架構提案大綱（逐行註解）",lines:[["現況與問題","# 先講痛點：常斷線、無隔離"],["目標架構圖","# 一張圖講清分區與備援"],["IP 網段規劃表","# 每區網段、VLAN、閘道"],["設備清單與預算","# 型號、數量、金額"],["切換與回退計畫","# 失敗怎麼退回舊架構"]]},
+warn:["沒有回退計畫的架構切換是賭博。任何大變更都要先寫好「失敗時怎麼恢復」。"],
+tip:"口試展示：帶一張自己畫的架構圖（可用實作台 6 組裝概念），講清分區、備援、監控三原則。",
+quiz:{q:"網路架構設計三原則是？",opts:["便宜、快速、好看","分區、備援、監控","設備越多越好","全部用同一品牌","線越長越穩定"],ans:1,why:"分區隔離、備援不斷線、監控早發現，是架構設計的核心三原則。"},
+cards:[["架構三原則？","分區、備援、監控"],["DMZ 放什麼？","對外服務伺服器"],["VRRP 做什麼？","閘道備援，壞一台自動接手"]],
+mind:["分區隔離","備援線路","監控告警","容量規劃"]},
+
+{id:12,cat:"bonus",diag:"gantt",title:"加分 2｜專案管理",sub:"把「換掉全公司網路」這種大事，拆成做得完的小步驟。",
+meta:["加分技能","範疇時程成本","風險管理"],
+metaphor:"專案管理像辦婚禮：場地、喜帖、婚紗、宴客，每件事有負責人和期限，一件遲到全部卡住。甘特圖就是婚禮流程表，誰先誰後、哪天完成，一眼看清。",
+mantra:"「範疇、時程、成本、品質、風險」",mantraNote:"專案五件事：做什麼、何時完、花多少、做到多好、怕什麼出事。",
+pts:["啟動：確認目標、範疇（做什麼、不做什麼）、利害關係人。","規劃：工作分解 WBS、甘特圖排程、預算、風險清單。","執行與監控：每週追進度，落後就找原因、調資源。","結案：驗收、文件移交、經驗檢討。"],
+steps:["把大目標拆成小任務，每項有負責人與期限。","畫甘特圖，標出關鍵路徑（遲到就全案遲到的任務鏈）。","列風險清單：設備交期、停機窗口、人員異動，各備對策。","每週例會對進度，問題不過夜。"],
+table:[["階段","產出","一句話"],["啟動","專案章程","為什麼做、做多大"],["規劃","WBS＋甘特圖＋預算","怎麼做、何時完"],["執行監控","進度報告","有沒有落後"],["結案","驗收文件","做完了、交接了"]],
+code:{t:"專案週報範例（逐行註解）",lines:[["本週完成：核心交換器上架","# 講成果不講苦勞"],["下週計畫：VLAN 遷移測試","# 講下一步"],["風險：新線路交期延後 1 週","# 提前示警，不要最後才爆"],["需要協助：核准週末停機窗口","# 明確說要誰幫什麼"]]},
+warn:["範疇蔓延是專案殺手：做到一半一直加需求。變更要走流程，評估時程與成本再決定。"],
+tip:"去實作台 8 拖甘特圖，口試時能講出關鍵路徑與風險清單，就贏過只會說「我會管專案」的人。",
+quiz:{q:"甘特圖主要用來呈現什麼？",opts:["組織架構","任務排程與進度","財務報表","網路拓樸"],ans:1,why:"甘特圖以橫條呈現每項任務的起訖與進度，是專案排程的核心工具。"},
+cards:[["專案五件事？","範疇、時程、成本、品質、風險"],["關鍵路徑是？","遲到就全案遲到的任務鏈"],["範疇蔓延是？","中途不斷加需求，專案殺手"]],
+mind:["WBS拆解","甘特排程","風險清單","週報追蹤"]},
+
+{id:13,cat:"bonus",diag:"cloud",title:"加分 3｜雲架構與微服務",sub:"把系統搬上雲、拆成小服務，流量大就自動加機器。",
+meta:["加分技能","IaaS／PaaS／SaaS","容器與擴縮"],
+metaphor:"傳統機房像自己買房子：貴、維修自己來。雲端像租共享辦公室：按用量付費、隨時加座位。微服務是把一間大餐廳拆成專門店：牛肉麵店、飲料店、甜點店各自營業，一家休息不影響其他家，客人多哪家就多開分店（擴縮）。",
+mantra:"「入口擋、服務散、資料備、眼睛盯」",mantraNote:"入口有防護與分流、服務拆散各自擴縮、資料有備份、監控盯全場。",
+pts:["服務模式：IaaS 租機器、PaaS 租平台、SaaS 直接用軟體（例：雲端信箱）。","微服務：大系統拆成小服務，用 API 溝通，各自部署、各自擴縮。","容器（Docker）把程式與環境打包，Kubernetes／OpenShift 負責調度。","高可用：多可用區部署、負載平衡、自動擴縮、異地備份。"],
+steps:["評估哪些系統適合上雲：先非核心、後核心。","設計架構：入口 WAF＋負載平衡→微服務→資料庫主從複寫。","設定監控告警與成本上限，避免帳單爆炸。","演練故障：關掉一個節點，確認服務不中斷。"],
+table:[["模式","你管什麼","例子"],["IaaS","作業系統以上","雲端虛擬機"],["PaaS","只要管程式","App Service"],["SaaS","什麼都不用管","雲端信箱、CRM"]],
+code:{t:"微服務概念範例（逐行註解）",lines:[["auth-service   # 登入驗證服務，獨立擴縮"],["order-service  # 訂單服務，尖峰時多開副本"],["notify-service # 通知服務，掛了不影響下單"],["API Gateway    # 統一入口，管流量與驗證"]]},
+warn:["上雲不等于省錢：沒設成本告警，帳單會嚇死人。金融業上雲還要符合法規與資料落地要求。"],
+tip:"實作台 6 組裝雲架構並看評分，口試能講出每個元件為什麼存在，就是加分證據。",
+quiz:{q:"微服務架構的主要好處是？",opts:["程式比較好寫","各服務獨立部署擴縮，單點故障不拖垮全系統","不用資料庫","比較便宜"],ans:1,why:"拆小之後各自擴縮、各自更新，一個服務掛掉不影響其他服務。"},
+cards:[["雲口訣？","入口擋、服務散、資料備、眼睛盯"],["IaaS／PaaS／SaaS？","租機器／租平台／用軟體"],["容器是什麼？","程式加環境打包，隨處可跑"]],
+mind:["服務模式","微服務拆分","容器調度","高可用"]},
+
+{id:14,cat:"bonus",diag:"cert",title:"加分 4｜微軟證照",sub:"簡章明列加分：微軟認證是系統管理實力的官方證明。",
+meta:["加分技能","AZ-104","SC-200／AZ-500"],
+metaphor:"證照像駕照：沒證照不代表不會開車，但有證照，面試官不用猜。微軟證照一階一階爬：入門懂概念、管理員會操作、資安專家守得住。",
+mantra:"「900 入門、104 管理、500 資安」",mantraNote:"AZ-900 雲端基礎→AZ-104 系統管理員→AZ-500／SC-200 資安方向。",
+pts:["AZ-900：雲端概念入門，適合建立共同語言。","AZ-104：Azure 系統管理員，虛擬機、網路、身分、儲存實作。","AZ-500／SC-200：雲端資安與資安營運（SOC）方向。","Windows Server 方向證照與本職缺 AD／DNS／WSUS 技能直接對應。"],
+steps:["先考 AZ-900 建立雲端概念地圖。","用免費試用帳號實作 AZ-104 的每個實驗。","依職缺方向選 AZ-500（資安）深化。","證照放履歷加分欄，口試準備一個實作故事。"],
+table:[["證照","等級","對應技能"],["AZ-900","入門","雲端概念"],["AZ-104","管理員","Azure 系統管理"],["AZ-500","資安","雲端安全防護"],["SC-200","資安營運","SOC 監控應變"]],
+code:{t:"備考節奏範例（逐行註解）",lines:[["第 1-2 週：官方學習路徑讀完","# Microsoft Learn 免費教材"],["第 3-4 週：每個主題動手實作","# 沒實作的知識考場會忘"],["第 5 週：模擬題檢討錯題","# 錯題本是提分關鍵"],["第 6 週：正式考試","# 預約考場或線上監考"]]},
+warn:["誠實標示：本頁是備考路線圖，不冒充已持有證照。履歷只寫真正考到的。"],
+tip:"證照是加分不是門檻：先拚筆試與經歷證明，證照在口試前有進度也能講「正在準備 AZ-104」。",
+quiz:{q:"微軟證照路線的正確順序是？",opts:["AZ-500→AZ-900→AZ-104","AZ-900 入門→AZ-104 管理→AZ-500 資安","直接考 AZ-500 就好","證照不用分級"],ans:1,why:"由淺入深：先概念、再管理實作、後資安專精，學習效果與通過率都最好。"},
+cards:[["微軟證照口訣？","900 入門、104 管理、500 資安"],["AZ-104 是什麼？","Azure 系統管理員"],["備考鐵則？","每個主題都要動手實作"]],
+mind:["AZ-900","AZ-104","AZ-500","實作備考"]},
+
+{id:15,cat:"bonus",diag:"seccert",title:"加分 5｜資安與網路證照（CISSP／CEH／ECIH／CCNA／CCNP／RHCE）",sub:"簡章點名六張證照，有任一張都加分；選與你路徑最合的那張拚。",
+meta:["加分技能","六張點名","選一張深耕"],
+metaphor:"六張證照像六種武功：CCNA/CCNP 是網路內功、RHCE 是 Linux 拳法、CEH 是知己知彼的攻防、ECIH 是救火隊長、CISSP 是掌門等級的資安管理。不用全練，選一門練到精。",
+mantra:"「網路 CC、Linux RH、攻防 CEH、管理 CISSP」",mantraNote:"CCNA→CCNP 網路進階；RHCE Linux 管理；CEH 攻防、ECIH 事件處理；CISSP 資安管理最高階。",
+pts:["CCNA：Cisco 網路基礎，交換、路由、IP 規劃——路徑 A 最對味。","CCNP：CCNA 進階，企業級網路設計與除錯。","RHCE：Red Hat Linux 系統管理實作考試——對應 Linux 技能。","CEH：道德駭客，理解攻擊手法才能防禦；ECIH：資安事件處理。","CISSP：資安管理與治理，通常需多年資安經驗，屬長期目標。"],
+steps:["依路徑選證：A 選 CCNA 或 RHCE，B 選 CEH 或 ECIH。","用模擬器（Packet Tracer）或虛擬機大量實作。","錯題本＋官方考綱逐項勾稽。","考到後寫進履歷加分欄，口試講一個實作心得。"],
+table:[["證照","領域","適合路徑"],["CCNA／CCNP","Cisco 網路","A 系統管理"],["RHCE","Linux 管理","A 系統管理"],["CEH","攻防觀念","B 資安防禦"],["ECIH","事件處理","B 資安防禦"],["CISSP","資安管理","長期目標"]],
+code:{t:"選證決策範例（逐行註解）",lines:[["經歷偏交換器與伺服器 -> CCNA","# 與路徑 A 直接對應"],["經歷偏防火牆與告警 -> CEH","# 與路徑 B 直接對應"],["想補 Linux 實力 -> RHCE","# 實作考試，含金量高"],["資安年資夠深 -> CISSP","# 管理階證照，長期目標"]]},
+warn:["誠實標示：本頁是選證路線圖。證照考試要用合法教材與授權實驗環境，攻防練習只在自己的實驗室進行。"],
+tip:"口試被問「有證照嗎」：有就講實作心得；還沒有就講正在準備哪張、進度到哪，展現規劃力。",
+quiz:{q:"經歷偏 Cisco 交換器管理，最對味的加分證照是？",opts:["CISSP","CCNA","ECIH","RHCE"],ans:1,why:"CCNA 是 Cisco 網路基礎認證，與交換器管理經歷直接對應，也是 CCNP 的前置。"},
+cards:[["證照口訣？","網路 CC、Linux RH、攻防 CEH、管理 CISSP"],["ECIH 是什麼？","資安事件處理認證"],["CISSP 定位？","資安管理最高階，需年資"]],
+mind:["CCNA網路","RHCE Linux","CEH攻防","CISSP管理"]},
+
+{id:16,cat:"bonus",diag:"ocp",title:"加分 6｜Red Hat OpenShift",sub:"企業級容器平台：程式打包成 Pod，平台負責調度與自我修復。",
+meta:["加分技能","Kubernetes 企業版","Pod 擴縮"],
+metaphor:"OpenShift 像一座自動化貨櫃碼頭：每個貨櫃（容器／Pod）裝一個程式，吊車系統（平台）決定貨櫃放哪、壞了自動換新的、貨量大自動多派貨櫃。你只要寫一張派工單（期望數量），碼頭自己湊齊。",
+mantra:"「想要幾台寫數字，平台自己湊齊」",mantraNote:"宣告期望狀態（幾個 Pod），平台持續比對並自動修復到期望狀態。",
+pts:["OpenShift 是 Red Hat 的企業級 Kubernetes 平台，內建 CI/CD、映像檔管理、安全政策。","核心物件：Pod（最小單位）、Deployment（管副本數）、Service（穩定入口）、Route（對外 HTTPS）。","自我修復：Pod 掛掉自動重建；擴縮：改 replicas 數字即可。","專案（Project）做團隊隔離，RBAC 控制誰能操作什麼。"],
+steps:["把程式做成容器映像檔，推到映像檔倉庫。","寫 Deployment 宣告副本數與資源需求。","建 Service 與 Route 對外提供服務。","監控 Pod 狀態，流量高峰調高 replicas。"],
+table:[["物件","白話","作用"],["Pod","貨櫃","跑程式的最小單位"],["Deployment","派工單","維持期望副本數"],["Service","總機號碼","穩定存取入口"],["Route","大門招牌","對外 HTTPS 網址"]],
+code:{t:"OpenShift 指令範例（逐行註解）",lines:[["oc new-project demo","# 建立專案空間，團隊隔離"],["oc new-app nginx","# 部署一個 nginx 應用"],["oc scale deployment/nginx --replicas=5","# 擴到 5 個 Pod 應付流量"],["oc get pods","# 查看所有 Pod 狀態"],["oc expose service/nginx","# 建立 Route 對外開放"]]},
+warn:["容器不是虛擬機：Pod 隨時會被重建，重要資料要放持久儲存（PVC），不要寫在 Pod 裡。"],
+tip:"去實作台 7 砍 Pod 看自我修復，口試現場演示比背定義有說服力。",
+quiz:{q:"OpenShift 中 Pod 掛掉會發生什麼事？",opts:["服務永久中斷","平台自動重建 Pod 維持期望數量","要人工重裝系統","資料全部消失"],ans:1,why:"宣告式管理：平台持續比對期望狀態，Pod 少了就自動補，達到自我修復。"},
+cards:[["OpenShift 口訣？","想要幾台寫數字，平台自己湊齊"],["Pod 是什麼？","跑容器的最小單位"],["Route 做什麼？","對外 HTTPS 入口"]],
+mind:["Pod貨櫃","Deployment派工","自我修復","Route入口"]},
+
+{id:17,cat:"exam",diag:"osi",title:"筆試 1｜網路概論",sub:"三科之首：OSI 七層、TCP/IP、子網路計算、常見埠口，背熟口訣拿穩分。",
+meta:["筆試科目","是非＋選擇","計算題必練"],
+metaphor:"網路概論像交通規則：車輛（封包）怎麼分道、怎麼看地址、紅綠燈（埠口）怎麼分流。規則背熟，考場上就是反射動作。",
+mantra:"「物資網傳會表應」＋「主機位 h，2^h 減 2」",mantraNote:"OSI 由下而上：實體、資料鏈結、網路、傳輸、會議、表現、應用。可用主機數＝2 的主機位數次方減 2。",
+pts:["OSI 七層與對應設備：交換器 L2、路由器 L3、防火牆 L3/L4、WAF L7。","TCP 可靠（三次握手、重傳）vs UDP 快速（DNS、串流、語音）。","IPv4 私有網段：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16。","子網路計算：/24 主機位 8→254 台；/26 主機位 6→62 台；/30 主機位 2→2 台（點對點）。","常見埠：21 FTP、22 SSH、23 Telnet、25 SMTP、53 DNS、80 HTTP、443 HTTPS、3389 RDP。"],
+steps:["先背 OSI 口訣與每層代表協定。","子網路計算每天練 5 題，用實作台 1 對答案。","埠口表做成速記卡，通勤時間複習。","是非題注意絕對詞：「一定」「只能」「全部」常是錯的。"],
+table:[["層","名稱","代表"],["7","應用層","HTTP、DNS、SMTP"],["4","傳輸層","TCP、UDP"],["3","網路層","IP、路由器"],["2","資料鏈結層","MAC、交換器"],["1","實體層","線材、訊號"]],
+code:{t:"子網路計算範例（逐行註解）",lines:[["192.168.10.77/24","# 題目：求網路與廣播位址"],["遮罩 255.255.255.0","# /24 就是前 24 位是網路位"],["網路位址 192.168.10.0","# 主機位全 0"],["廣播位址 192.168.10.255","# 主機位全 1"],["可用主機 254 台","# 2^8-2，扣網路與廣播"]]},
+warn:["計算題最常錯：忘了減 2。可用主機永遠扣掉網路位址與廣播位址。"],
+tip:"實作台 1、2 是這科的練功房：子網路算到反射、OSI 打包流程走三遍。",
+quiz:{q:"/26 網段的可用主機數是？",opts:["254","126","62","30"],ans:2,why:"主機位＝32-26＝6，2^6-2＝62 台。"},
+cards:[["OSI 口訣？","物資網傳會表應（由下而上）"],["TCP vs UDP？","TCP 可靠重傳、UDP 快速不保證"],["私有網段三組？","10/8、172.16/12、192.168/16"]],
+mind:["OSI七層","TCP與UDP","子網路計算","常見埠口"]},
+
+{id:18,cat:"exam",diag:"os",title:"筆試 2｜作業系統管理",sub:"Windows 與 Linux 雙系統：帳號、權限、行程、更新、備份全考。",
+meta:["筆試科目","是非＋選擇","Win＋Linux"],
+metaphor:"作業系統是大樓管理員：分配房間（記憶體）、管門禁（權限）、排電梯（行程排程）、定期維修（更新）。管理員當得好，整棟樓（所有程式）都順。",
+mantra:"「帳號權限、行程記憶、更新備份」",mantraNote:"作業系統管理三大塊：誰能用、資源怎麼分、怎麼保命（更新與備份）。",
+pts:["行程（Process）與執行緒（Thread）：行程是獨立程式，執行緒是行程內的工作單位、共享記憶體。","記憶體管理：虛擬記憶體讓程式以為有連續大空間，實際分頁存取。","檔案系統：NTFS（Windows，支援權限與加密）、ext4／xfs（Linux）。","備份策略：完整＋增量／差異；3-2-1 原則：3 份、2 種媒體、1 份異地。","RAID：0 加速無備援、1 鏡像、5 容錯一顆、6 容錯兩顆、10 鏡像加加速。"],
+steps:["對照表背 Win／Linux 指令：ipconfig↔ip a、dir↔ls、tasklist↔ps。","RAID 等級做成速記卡反覆測。","備份 3-2-1 與還原演練觀念背熟。","權限題：Windows ACL 與 Linux rwx 都要會算。"],
+table:[["RAID","做法","容錯"],["0","條帶加速","無，壞一顆全毀"],["1","鏡像複製","壞一顆沒事"],["5","同位檢查","容錯一顆"],["6","雙同位檢查","容錯兩顆"],["10","鏡像＋條帶","效能與容錯兼具"]],
+code:{t:"系統巡檢指令對照（逐行註解）",lines:[["ipconfig /all   | ip a","# 看 IP 設定：Win 對 Linux"],["tasklist        | ps aux","# 看執行中行程"],["net user        | cat /etc/passwd","# 看使用者帳號"],["eventvwr        | journalctl","# 看系統事件日誌"]]},
+warn:["RAID 不是備份：誤刪檔案、勒索加密，RAID 會忠實地把災難同步到每顆硬碟。備份要另外做。"],
+tip:"是非陷阱：「RAID 5 可以取代備份」——錯。RAID 防硬碟故障，備份防誤刪與勒索，兩回事。",
+quiz:{q:"備份 3-2-1 原則是指？",opts:["3 天備一次、2 人確認、1 台機器","3 份副本、2 種媒體、1 份異地","3 台伺服器、2 條線、1 個機房","備份 3 小時、還原 2 小時、演練 1 次"],ans:1,why:"3 份資料、存在 2 種不同媒體、其中 1 份放異地，是備份黃金原則。"},
+cards:[["OS 管理口訣？","帳號權限、行程記憶、更新備份"],["RAID 5 容錯幾顆？","一顆"],["行程 vs 執行緒？","行程獨立、執行緒共享記憶體"]],
+mind:["帳號權限","行程記憶體","RAID磁碟","備份321"]},
+
+{id:19,cat:"exam",diag:"sec",title:"筆試 3｜資訊安全",sub:"CIA 三角、加密、攻擊手法、防禦層次——資安觀念全考。",
+meta:["筆試科目","是非＋選擇","合法防禦觀念"],
+metaphor:"資訊安全像銀行金庫：門要鎖（機密性）、鈔票不能被換假鈔（完整性）、營業時間要開門服務（可用性）。三者缺一，銀行就出事。",
+mantra:"「CIA：不偷看、不竄改、隨時用」",mantraNote:"機密性 Confidentiality、完整性 Integrity、可用性 Availability，資安三大目標。",
+pts:["加密：對稱加密快（AES）、非對稱加密用公私鑰（RSA）；雜湊（SHA-256）驗完整性、不可逆。","身分驗證：你知道的（密碼）、你擁有的（手機／憑證）、你是誰（指紋）——多因素 MFA。","常見攻擊：釣魚信件、勒索軟體、DDoS 洪水、SQL 注入、XSS、社交工程。","縱深防禦：防火牆、WAF、EDR、更新、備份、教育訓練，層層設防不靠單一產品。"],
+steps:["CIA 三角與對應威脅背成對照表。","加密三兄弟分清：對稱、非對稱、雜湊各用在哪。","攻擊手法對防禦措施逐一配對記憶。","事件應變流程：偵測→隔離→清除→復原→檢討。"],
+table:[["目標","防什麼","手段"],["機密性 C","偷看","加密、權限控管"],["完整性 I","竄改","雜湊、數位簽章"],["可用性 A","癱瘓","備援、DDoS 防護、備份"]],
+code:{t:"資安觀念速記（逐行註解）",lines:[["AES 對稱加密","# 同一把鑰匙加解密，快"],["RSA 非對稱加密","# 公鑰加密、私鑰解密"],["SHA-256 雜湊","# 算指紋驗完整性，不可逆"],["MFA 多因素驗證","# 密碼加手機，偷到密碼也進不來"]]},
+warn:["本章只教合法防禦觀念。攻防練習只能在自己授權的實驗環境進行。"],
+tip:"是非陷阱：「雜湊可以解密還原原文」——錯，雜湊是單向的，只能比對不能還原。",
+quiz:{q:"驗證檔案下載後沒被竄改，應該比對什麼？",opts:["檔案大小","雜湊值（Hash）","檔名","下載時間"],ans:1,why:"雜湊是檔案指紋，內容改一個字雜湊就全變，比對官方雜湊值可驗完整性。"},
+cards:[["CIA 口訣？","不偷看、不竄改、隨時用"],["雜湊特性？","單向不可逆，驗完整性"],["MFA 是什麼？","多因素驗證：密碼＋手機等"]],
+mind:["CIA三角","加密雜湊","攻擊防禦","縱深防禦"]},
+
+{id:20,cat:"work",diag:"work",title:"工作條件與入職準備",sub:"台北工作、配合加班、輪早班 08:00 到班——先確認自己做得到。",
+meta:["台北","輪早班 08:00","配合加班"],
+metaphor:"網路系統管理像醫院急診：平常巡房（巡檢監控），半夜有人送急診（系統告警）要立刻處理。早班 08:00 到班是因為金融機構開門前，系統必須先確認全部正常。",
+mantra:"「早班先巡檢、告警不過夜」",mantraNote:"08:00 到班先看監控與告警，異常當天處理完並留下紀錄。",
+pts:["工作地點台北，需配合加班與輪早班 08:00 到班。","日常：系統巡檢、監控告警處理、帳號與權限申請、更新維護、文件紀錄。","金融機構重視流程與稽核：每項變更要有申請、核准、紀錄。","值班文化：重大異常隨時支援，事後補休與檢討報告。"],
+steps:["確認通勤時間：08:00 到班要幾點出門，先實際走一趟。","準備入職文件：學歷、年資、證照影本備齊。","入職前複習本頁口訣與實作台，快速上手。","建立工作筆記習慣：每次處理都記錄症狀、原因、解法。"],
+table:[["項目","內容"],["地點","台北"],["班別","輪早班 08:00 到班"],["加班","需配合（異常處理、維護窗口）"],["核心日常","巡檢、告警、帳號、更新、文件"]],
+code:{t:"每日巡檢清單範例（逐行註解）",lines:[["08:00 查看監控儀表板","# 有無紅燈告警先處理"],["確認備份昨夜成功","# 備份失敗是最高優先"],["檢查更新與病毒碼版本","# 防護不能過期"],["回覆使用者申請單","# 帳號權限依流程辦理"],["撰寫工作日誌","# 稽核與交接都靠它"]]},
+warn:["金融機構資安規範嚴格：私人 USB、未授權軟體、把資料寄私人信箱，都是紅線，入職第一天就要記住。"],
+tip:"口試展現配合度：主動說明已確認通勤與早班安排，並理解金融業變更流程與稽核要求。",
+quiz:{q:"早班 08:00 到班的第一件事應該是？",opts:["先吃早餐","查看監控告警與備份狀態","等主管交辦","整理桌面"],ans:1,why:"金融系統開門前要確認監控無異常、備份成功，這是早班的核心任務。"},
+cards:[["工作口訣？","早班先巡檢、告警不過夜"],["金融業紅線？","私人 USB、未授權軟體、外寄資料"],["變更三步驟？","申請、核准、紀錄"]],
+mind:["早班巡檢","告警處理","變更流程","工作日誌"]}
+);
+
+/* ---------- 模組渲染 ---------- */
+function codeHtml(c){
+  const lines=c.lines.map(l=>{
+    const code=esc(l[0]).padEnd(38," ");
+    return code+`<span class="com">${esc(l[1])}</span>`;
+  }).join("\n");
+  return `<div class="codebox"><div class="ct">${esc(c.t)}</div><pre>${lines}</pre></div>`;
+}
+function tableHtml(t){
+  return `<table class="cmp"><thead><tr>${t[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead>`+
+  `<tbody>${t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+function moduleHtml(m){
+  const cat=CAT[m.cat];
+  const branches=m.mind.map(k=>({t:k,kids:[]}));
+  return `<article class="card module" data-cat="${m.cat}" data-id="${m.id}">
+  <h3><span class="badge ${cat[1]}">${cat[0]}</span>模組 ${m.id}｜${esc(m.title)}</h3>
+  <p class="sub">${esc(m.sub)}</p>
+  <div class="meta">${m.meta.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+  <div class="grid2">
+    <figure class="fig">${DIAG[m.diag]()}<figcaption>${esc(m.title)}示意圖</figcaption></figure>
+    <figure class="fig">${mindMap([m.title.split("｜").pop().slice(0,8),"模組 "+m.id],branches,640,300)}<figcaption>本章心智圖＋口訣：${esc(m.mantra)}</figcaption></figure>
+  </div>
+  <div class="metaphor"><b>白話比喻</b><br>${esc(m.metaphor)}</div>
+  <div class="mantra"><b>記憶口訣</b><span class="big">${esc(m.mantra)}</span>${esc(m.mantraNote)}</div>
+  <h4>核心知識點</h4><ul class="pts">${m.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+  <h4>實際怎麼做（步驟）</h4><ol class="steps">${m.steps.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>
+  <h4>對照表速記</h4>${tableHtml(m.table)}
+  ${codeHtml(m.code)}
+  <div class="warn"><b>常見錯誤／紅線</b><br>${m.warn.map(esc).join("<br>")}</div>
+  <div class="tip"><b>考試／口試怎麼考</b><br>${esc(m.tip)}</div>
+  <details><summary>速記卡（點卡片翻面，考前快速複習）</summary>
+    <div class="flash" style="margin-top:12px">${m.cards.map(c=>
+      `<button class="fcard" type="button" aria-label="速記卡：${esc(c[0])}"><span class="inner">`+
+      `<span class="face front">${esc(c[0])}<small>點一下看答案</small></span>`+
+      `<span class="face back">${esc(c[1])}</span></span></button>`).join("")}</div>
+  </details>
+  <div class="quiz" data-ans="${m.quiz.ans}">
+    <p class="q">小測驗：${esc(m.quiz.q)}</p>
+    <div class="opts">${m.quiz.opts.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${"ABCD"[i]}. ${esc(o)}</button>`).join("")}</div>
+    <div class="why"><b>解析：</b>${esc(m.quiz.why)}</div>
+  </div>
+  <label class="done" style="margin-top:14px"><input type="checkbox" class="doneBox" data-id="${m.id}"> 我學會這個模組了（完成度勾選）</label>
+  </article>`;
+}
+$("#moduleList").innerHTML=M.map(moduleHtml).join("");
+
+/* 速記卡翻面 */
+$$(".fcard").forEach(c=>c.addEventListener("click",()=>c.classList.toggle("flip")));
+/* 小測驗 */
+$$(".quiz").forEach(qz=>{
+  const ans=+qz.dataset.ans;
+  qz.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>{
+    qz.querySelectorAll(".opt").forEach(b=>b.classList.remove("right","wrong"));
+    btn.classList.add(+btn.dataset.i===ans?"right":"wrong");
+    qz.querySelector(`.opt[data-i="${ans}"]`).classList.add("right");
+    qz.querySelector(".why").classList.add("show");
+  }));
+});
+/* 完成度 */
+const doneSet=new Set();
+function updateProg(){
+  $("#progText").textContent=`完成度 ${doneSet.size} / ${M.length}`;
+  $("#progFill").style.width=(doneSet.size/M.length*100)+"%";
+}
+$$(".doneBox").forEach(b=>b.addEventListener("change",()=>{
+  b.checked?doneSet.add(b.dataset.id):doneSet.delete(b.dataset.id); updateProg();
+}));
+updateProg();
+/* 搜尋與篩選 */
+let curCat="all";
+function applyFilter(){
+  const q=$("#q").value.trim().toLowerCase(); let visible=0;
+  $$(".module").forEach(el=>{
+    const m=M.find(x=>x.id===+el.dataset.id);
+    const hay=(m.title+m.sub+m.mantra+m.pts.join("")+m.meta.join("")).toLowerCase();
+    const show=(curCat==="all"||m.cat===curCat)&&(!q||hay.includes(q));
+    el.classList.toggle("hidden",!show); if(show)visible++;
+  });
+  $("#noResult").classList.toggle("hidden",visible>0);
+}
+$("#q").addEventListener("input",applyFilter);
+$$(".toolbar .chip").forEach(ch=>ch.addEventListener("click",()=>{
+  curCat=ch.dataset.cat;
+  $$(".toolbar .chip").forEach(c=>c.setAttribute("aria-pressed",c===ch?"true":"false"));
+  applyFilter();
+}));
+
+/* ---------- 實作 1 子網路計算機 ---------- */
+function ipToInt(ip){return ip.split(".").reduce((a,o)=>((a<<8)>>>0)+ +o,0)>>>0;}
+function intToIp(n){return [24,16,8,0].map(s=>(n>>>s)&255).join(".");}
+function calcSubnet(){
+  const ip=$("#snIp").value.trim(), cidr=parseInt($("#snCidr").value,10);
+  const out=$("#snOut");
+  if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)||ip.split(".").some(o=>+o>255)||isNaN(cidr)||cidr<0||cidr>32){
+    out.innerHTML=`<span class="no">輸入格式不對：IP 要像 192.168.10.77，CIDR 要在 0–32 之間。</span>`;return;
+  }
+  const mask=cidr===0?0:(0xFFFFFFFF<<(32-cidr))>>>0;
+  const net=(ipToInt(ip)&mask)>>>0, bc=(net|(~mask>>>0))>>>0;
+  const hosts=cidr>=31?0:Math.pow(2,32-cidr)-2;
+  out.innerHTML=
+`IP 位址      ${ip}/${cidr}\n`+
+`子網路遮罩   ${intToIp(mask)}\n`+
+`網路位址     ${intToIp(net)}   <span class="dim"># 主機位全 0，這個網段的名字</span>\n`+
+`廣播位址     ${intToIp(bc)}   <span class="dim"># 主機位全 1，喊給全網段聽</span>\n`+
+`可用範圍     ${cidr>=31?"（/31、/32 為特殊用途）":intToIp(net+1)+" ～ "+intToIp(bc-1)}\n`+
+`可用主機數   <span class="ok">${hosts.toLocaleString()}</span> 台   <span class="dim"># 2^${32-cidr}-2，口訣：主機位 h，2^h 減 2</span>`;
+}
+$("#snGo").addEventListener("click",calcSubnet);
+$$("[data-sn]").forEach(b=>b.addEventListener("click",()=>{
+  const[ip,c]=b.dataset.sn.split("/"); $("#snIp").value=ip; $("#snCidr").value=c; calcSubnet();
+}));
+calcSubnet();
+
+/* ---------- 實作 2 OSI 封包之旅 ---------- */
+const OSI=[
+["第 7 層 應用層","瀏覽器產生 HTTP 請求：「我要看信保基金官網首頁」。這是人看得懂的內容。"],
+["第 6 層 表現層","加密與編碼：HTTPS 在這裡把內容上鎖，竊聽者只看到亂碼。"],
+["第 5 層 會議層","建立與管理連線對話，確保雙方溝通不中斷、不串話。"],
+["第 4 層 傳輸層","TCP 切成段（Segment）、編號、加上埠口 443。保證不遺失、順序正確。"],
+["第 3 層 網路層","加上 IP 位址變成封包（Packet），路由器依 IP 決定走哪條路。"],
+["第 2 層 資料鏈結層","加上 MAC 位址變成訊框（Frame），交換器依 MAC 送到正確的孔。"],
+["第 1 層 實體層","變成電訊號／光訊號在線路上跑。打包完成，出發！"],
+["抵達伺服器：下→上拆包","伺服器由第 1 層往上逐層拆開，最後應用層讀到 HTTP 請求，回傳網頁。口訣複習：物資網傳會表應。"]];
+let osiIdx=-1;
+function renderOsi(){
+  const layers=["7 應用","6 表現","5 會議","4 傳輸","3 網路","2 鏈結","1 實體"];
+  const active=osiIdx<0?-1:(osiIdx<7?osiIdx:6);
+  $("#osiFig").innerHTML=svg(640,250,layers.map((t,i)=>{
+    const on=i===active, done=osiIdx===7||i<active;
+    return `<rect x="${110+i*14}" y="${8+i*34}" width="360" height="28" rx="8" fill="${on?"#a11c5e":done?"#0b6e63":"#9db8b2"}"/>`+
+    `<text x="${126+i*14}" y="${27+i*34}" fill="#fff" font-weight="900" font-size="13">${t}層${on?" ← 封包在這裡":done?" ✓":""}</text>`;
+  }).join(""),"OSI 打包進度圖");
+  $("#osiStep").textContent=osiIdx<0?"尚未開始":`步驟 ${osiIdx+1} / ${OSI.length}`;
+  if(osiIdx>=0)$("#osiOut").innerHTML=`<span class="ok">${OSI[osiIdx][0]}</span>\n${OSI[osiIdx][1]}`;
+  $("#osiNext").disabled=osiIdx>=OSI.length-1;
+  $("#osiNext").textContent=osiIdx>=OSI.length-1?"旅程完成":"下一步";
+}
+$("#osiNext").addEventListener("click",()=>{if(osiIdx<OSI.length-1)osiIdx++;renderOsi();});
+$("#osiReset").addEventListener("click",()=>{osiIdx=-1;$("#osiOut").textContent="按「下一步」開始打包。";renderOsi();});
+renderOsi();
+
+/* ---------- 實作 3 防火牆模擬器 ---------- */
+const FW_DEFAULT=[
+ {act:"ALLOW",src:"192.168.1.0/24",port:443,note:"辦公網段上 HTTPS"},
+ {act:"ALLOW",src:"10.0.0.5/32",port:22,note:"跳板機 SSH 管理"},
+ {act:"DENY",src:"0.0.0.0/0",port:3389,note:"禁止外部 RDP"},
+ {act:"ALLOW",src:"192.168.1.0/24",port:53,note:"辦公網段 DNS 查詢"}];
+let fwRules=JSON.parse(JSON.stringify(FW_DEFAULT));
+function inSubnet(ip,cidrStr){
+  const[net,c]=cidrStr.split("/"); const bits=parseInt(c,10);
+  if(bits===0)return true;
+  const mask=(0xFFFFFFFF<<(32-bits))>>>0;
+  return ((ipToInt(ip)&mask)>>>0)===((ipToInt(net)&mask)>>>0);
+}
+function renderFw(){
+  $("#fwRules").innerHTML=fwRules.map((r,i)=>
+    `${String(i+1).padStart(2," ")}. <span class="${r.act==="ALLOW"?"ok":"no"}">${r.act}</span> 來源 ${r.src} → 埠 ${r.port}  <span class="dim"># ${r.note}</span>`
+  ).join("\n")+`\n${String(fwRules.length+1).padStart(2," ")}. <span class="no">DENY</span> 全部 → 全部  <span class="dim"># 預設拒絕：沒寫的就是不准</span>`;
+}
+$("#fwAdd").addEventListener("click",()=>{
+  const src=$("#fwSrc").value.trim();
+  if(!/^\d{1,3}(\.\d{1,3}){3}\/\d{1,2}$/.test(src)){
+    $("#fwOut").innerHTML=`<span class="no">來源格式要像 192.168.1.0/24（網段/CIDR）。</span>`;return;}
+  fwRules.unshift({act:$("#fwAct").value,src,port:+$("#fwPort").value,note:"你新增的規則（在最上面，先比對）"});
+  renderFw();
+  $("#fwOut").innerHTML=`<span class="ok">規則已加在第 1 條。</span>記住口訣：上先贏——你的規則會先被比對。送個封包驗證看看。`;
+});
+$("#fwReset").addEventListener("click",()=>{fwRules=JSON.parse(JSON.stringify(FW_DEFAULT));renderFw();
+  $("#fwOut").textContent="已還原預設規則。";});
+$("#fwTest").addEventListener("click",()=>{
+  const ip=$("#fwTestIp").value.trim(), port=+$("#fwTestPort").value;
+  if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)||ip.split(".").some(o=>+o>255)){
+    $("#fwOut").innerHTML=`<span class="no">測試 IP 格式不對，要像 192.168.1.50。</span>`;return;}
+  let log=`封包：${ip} → 埠 ${port}\n`;
+  for(let i=0;i<fwRules.length;i++){
+    const r=fwRules[i], hit=inSubnet(ip,r.src)&&r.port===port;
+    log+=`比對第 ${i+1} 條 ${r.act} ${r.src}:${r.port} … ${hit?"符合！":"不符合，繼續"}\n`;
+    if(hit){
+      log+=r.act==="ALLOW"?`<span class="ok">結果：ALLOW 放行（第 ${i+1} 條決定）</span>`
+                           :`<span class="no">結果：DENY 阻擋（第 ${i+1} 條決定）</span>`;
+      $("#fwOut").innerHTML=log; return;
+    }
+  }
+  log+=`<span class="no">結果：DENY 阻擋（沒有規則符合，預設拒絕）</span>`;
+  $("#fwOut").innerHTML=log;
+});
+renderFw();
+
+/* ---------- 實作 4 指令終端 ---------- */
+const TERM={
+"help":"可用指令：ping、ip a、ipconfig、nslookup、tracert、netstat、systemctl status、tail log、df -h、Get-ADUser、Get-Service、whoami、clear",
+"ping":"PING 192.168.1.1：回覆時間 1ms，TTL=64\n# 通了！ping 測的是「對方活著且網路通」",
+"ip a":"eth0: inet 192.168.1.10/24\n# Linux 看 IP。Windows 對應指令是 ipconfig",
+"ipconfig":"IPv4 位址 . . . : 192.168.1.10\n子網路遮罩 . . . : 255.255.255.0\n預設閘道 . . . . : 192.168.1.1\n# Windows 看 IP 三件套：位址、遮罩、閘道",
+"nslookup":"名稱: www.example.com\n位址: 203.0.113.10\n# DNS 電話簿查詢成功，名字翻成 IP",
+"tracert":"1  192.168.1.1   1ms\n2  10.0.0.1      5ms\n3  203.0.113.10  12ms\n# 追蹤封包經過的每一站，斷在哪一站一目了然",
+"netstat":"TCP  192.168.1.10:52341  203.0.113.10:443  ESTABLISHED\n# 目前連線清單，查異常連線先看這裡",
+"systemctl status":"● nginx.service - 運行中 (running)\n# Linux 服務狀態。先看狀態、再動手改",
+"tail log":"[09:12] 使用者 wang.xm 登入成功\n[09:13] 防火牆阻擋 203.0.113.99:3389\n# 即時日誌：出事查真相",
+"df -h":"/dev/sda1  100G  已用 62G  可用 38G  62%\n# 磁碟空間，超過 85% 就要處理",
+"get-aduser":"Name: 王小明  SamAccountName: wang.xm  Enabled: True\n# PowerShell 查 AD 帳號",
+"get-service":"Status: Running  Name: DNS  DisplayName: DNS Server\n# PowerShell 查 Windows 服務",
+"whoami":"corp\\admin\n# 我是誰？確認目前登入身分，避免用錯權限操作"};
+const termBtnList=["help","ping","ipconfig","nslookup","tracert","netstat","systemctl status","df -h","Get-ADUser"];
+$("#termBtns").innerHTML=termBtnList.map(c=>`<button class="btn ghost" data-cmd="${c}">${c}</button>`).join("");
+function runTerm(raw){
+  const cmd=raw.trim().toLowerCase(); if(!cmd)return;
+  if(cmd==="clear"){$("#termOut").textContent="畫面已清除。輸入 help 看指令。";return;}
+  const hit=TERM[cmd];
+  $("#termOut").innerHTML=`$ ${esc(raw.trim())}\n`+(hit?esc(hit).replace(/#.*/g,m=>`<span class="dim">${m}</span>`)
+    :`<span class="no">不認識的指令「${esc(raw.trim())}」。輸入 help 看可用清單。</span>`);
+}
+$$("#termBtns [data-cmd]").forEach(b=>b.addEventListener("click",()=>runTerm(b.dataset.cmd)));
+$("#termGo").addEventListener("click",()=>runTerm($("#termIn").value));
+$("#termIn").addEventListener("keydown",e=>{if(e.key==="Enter")runTerm($("#termIn").value);});
+
+/* ---------- 實作 5 AD/DNS/WSUS 主控台 ---------- */
+const consoleState={
+  users:[["wang.xm","王小明","財務部",true],["chen.yl","陳怡君","業務部",true],["lin.old","林退休","資訊部",false]],
+  dns:[["www","A","203.0.113.10"],["mail","MX","mail.corp.example"],["web","CNAME","www"]],
+  updates:[["KB5034441 安全性更新","測試群",true],["KB5034123 累積更新","未核准",false],["KB5033375 .NET 更新","辦公群",true]]
+};
+let consoleTab="ad";
+function clog(msg){$("#consoleOut").innerHTML=msg;}
+function renderConsole(){
+  const b=$("#consoleBody");
+  if(consoleTab==="ad"){
+    b.innerHTML=`<div class="row"><input type="text" id="adName" placeholder="新員工姓名，例：高志豪" aria-label="新員工姓名">
+      <select id="adDept" aria-label="部門"><option>財務部</option><option>業務部</option><option>資訊部</option></select>
+      <button class="btn" id="adAdd">建立 AD 帳號</button></div>
+      <table class="cmp"><thead><tr><th>帳號</th><th>姓名</th><th>部門</th><th>狀態</th><th>操作</th></tr></thead>
+      <tbody>${consoleState.users.map((u,i)=>`<tr><td>${u[0]}</td><td>${u[1]}</td><td>${u[2]}</td>
+        <td>${u[3]?"啟用中":"已停用"}</td>
+        <td><button class="btn ghost" data-ad-toggle="${i}">${u[3]?"停用":"啟用"}</button></td></tr>`).join("")}</tbody></table>`;
+    $("#adAdd").addEventListener("click",()=>{
+      const name=$("#adName").value.trim(); if(!name){clog(`<span class="no">先輸入新員工姓名。</span>`);return;}
+      const acct="user"+(consoleState.users.length+1)+".new";
+      consoleState.users.push([acct,name,$("#adDept").value,true]); renderConsole();
+      clog(`<span class="ok">帳號建立成功</span>：${acct}（${name}，${$("#adDept").value}）\n已加入部門群組，權限自動跟著來。口訣：AD 管人、群組分權。`);
+    });
+    $$("[data-ad-toggle]").forEach(btn=>btn.addEventListener("click",()=>{
+      const u=consoleState.users[+btn.dataset.adToggle]; u[3]=!u[3]; renderConsole();
+      clog(u[3]?`<span class="ok">${u[0]} 已啟用。</span>`:`<span class="no">${u[0]} 已停用。</span>離職先停用、不要直接刪除，確認無資料遺留再刪。`);
+    }));
+  }else if(consoleTab==="dns"){
+    b.innerHTML=`<div class="row"><input type="text" id="dnsName" placeholder="主機名，例：portal" aria-label="主機名" size="12">
+      <select id="dnsType" aria-label="紀錄類型"><option>A</option><option>CNAME</option><option>MX</option></select>
+      <input type="text" id="dnsVal" placeholder="值，例：203.0.113.20" aria-label="紀錄值" size="16">
+      <button class="btn" id="dnsAdd">新增 DNS 紀錄</button></div>
+      <table class="cmp"><thead><tr><th>名稱</th><th>類型</th><th>值</th></tr></thead>
+      <tbody>${consoleState.dns.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
+    $("#dnsAdd").addEventListener("click",()=>{
+      const n=$("#dnsName").value.trim(),v=$("#dnsVal").value.trim();
+      if(!n||!v){clog(`<span class="no">主機名和值都要填。</span>`);return;}
+      consoleState.dns.push([n,$("#dnsType").value,v]); renderConsole();
+      clog(`<span class="ok">DNS 紀錄新增成功</span>：${n} ${$("#dnsType").value} → ${v}\n提醒：改既有紀錄前先調低 TTL，生效才快。`);
+    });
+  }else{
+    b.innerHTML=`<table class="cmp"><thead><tr><th>更新</th><th>核准狀態</th><th>操作</th></tr></thead>
+      <tbody>${consoleState.updates.map((u,i)=>`<tr><td>${u[0]}</td><td>${u[1]}</td>
+      <td><button class="btn ghost" data-wsus="${i}">${u[2]?"擴大核准到下一群":"核准給測試群"}</button></td></tr>`).join("")}</tbody></table>
+      <p style="color:var(--muted);margin:0">核准順序：測試群 → 辦公群 → 伺服器維護時段。口訣：先測再發、分批核准。</p>`;
+    $$("[data-wsus]").forEach(btn=>btn.addEventListener("click",()=>{
+      const u=consoleState.updates[+btn.dataset.wsus];
+      if(!u[2]){u[1]="測試群";u[2]=true;clog(`<span class="ok">${u[0]}</span> 已核准給測試群，觀察 3–7 天無災情再擴大。`);}
+      else if(u[1]==="測試群"){u[1]="辦公群";clog(`<span class="ok">${u[0]}</span> 測試通過，已擴大核准給辦公群。伺服器等維護時段。`);}
+      else{u[1]="全部（含伺服器維護時段）";clog(`<span class="ok">${u[0]}</span> 已完成全公司分批核准。`);}
+      renderConsole();
+    }));
+  }
+}
+$$("#lab-console [data-tab]").forEach(ch=>ch.addEventListener("click",()=>{
+  consoleTab=ch.dataset.tab;
+  $$("#lab-console [data-tab]").forEach(c=>c.setAttribute("aria-pressed",c===ch?"true":"false"));
+  renderConsole();
+}));
+renderConsole();
+
+/* ---------- 實作 6 雲架構組裝 ---------- */
+const CLOUD=[
+["waf","WAF 防護","入口擋攻擊",20],["lb","負載平衡","分流不斷線",20],
+["ms","微服務拆分","各自擴縮",20],["db","資料庫主從複寫","資料不遺失",20],
+["mon","監控告警","眼睛盯全場",10],["bak","異地備份","災難可復原",10]];
+const cloudSel=new Set(["lb","ms"]);
+$("#cloudOpts").innerHTML=CLOUD.map(c=>
+  `<label class="done" style="cursor:pointer"><input type="checkbox" data-cloud="${c[0]}" ${cloudSel.has(c[0])?"checked":""}> ${c[1]}</label>`).join("");
+function renderCloud(){
+  const score=CLOUD.filter(c=>cloudSel.has(c[0])).reduce((a,c)=>a+c[3],0);
+  const picked=CLOUD.filter(c=>cloudSel.has(c[0]));
+  $("#cloudFig").innerHTML=svg(640,190,
+    box(15,67,120,56,"使用者","")+
+    (picked.length?picked.map((c,i)=>{
+      const x=185+(i%3)*155, y=i<3?18:112;
+      return arrow(135,95,x,y+26)+box(x,y,140,52,c[1],c[2],["#a11c5e","#0e7c86","#5b4bc4","#b45309","#0b6e63","#2a7f9e"][i%6]);
+    }).join(""):`<text x="320" y="100" text-anchor="middle" font-weight="900" fill="#b42318">什麼都沒選，系統不存在！</text>`),
+    "雲架構組裝圖");
+  const missing=CLOUD.filter(c=>!cloudSel.has(c[0])).map(c=>c[1]);
+  $("#cloudOut").innerHTML=`架構評分：<span class="${score>=80?"ok":score>=50?"":"no"}">${score} / 100</span>`+
+    (score===100?"\n<span class=\"ok\">滿分架構！入口擋、服務散、資料備、眼睛盯，全到位。</span>"
+     :`\n還缺：${missing.join("、")}。口訣：入口擋、服務散、資料備、眼睛盯。`);
+}
+$$("[data-cloud]").forEach(cb=>cb.addEventListener("change",()=>{
+  cb.checked?cloudSel.add(cb.dataset.cloud):cloudSel.delete(cb.dataset.cloud); renderCloud();
+}));
+renderCloud();
+
+/* ---------- 實作 7 OpenShift Pod ---------- */
+let ocpWant=3, ocpPods=["Pod-1","Pod-2","Pod-3"], ocpSeq=3;
+function renderOcp(msg){
+  $("#ocpNum").textContent=ocpWant;
+  $("#ocpPods").innerHTML=ocpPods.map(p=>`<span class="pod">${p} ● Running</span>`).join("")||"<span>（無 Pod）</span>";
+  if(msg)$("#ocpOut").innerHTML=msg;
+}
+$("#ocpRange").addEventListener("input",e=>{
+  ocpWant=+e.target.value;
+  while(ocpPods.length<ocpWant)ocpPods.push("Pod-"+(++ocpSeq));
+  ocpPods=ocpPods.slice(0,ocpWant);
+  renderOcp(`Deployment 期望 ${ocpWant} 個 Pod，平台已湊齊 ${ocpPods.length} 個。流量大就拉高、流量退就拉低。`);
+});
+$("#ocpKill").addEventListener("click",()=>{
+  if(!ocpPods.length)return;
+  const dead=ocpPods.splice(Math.floor(Math.random()*ocpPods.length),1)[0];
+  renderOcp(`<span class="no">${dead} 被砍掉了！</span>平台偵測到數量不足，正在自我修復…`);
+  setTimeout(()=>{
+    ocpPods.push("Pod-"+(++ocpSeq));
+    renderOcp(`<span class="ok">自我修復完成</span>：新 Pod 已補上，維持期望 ${ocpWant} 個。口訣：想要幾台寫數字，平台自己湊齊。`);
+  },900);
+});
+renderOcp();
+
+/* ---------- 實作 8 甘特圖 ---------- */
+const GANTT=[["需求確認",0,15],["設備採購",10,35],["建置測試",30,70],["教育訓練",60,85],["正式上線",80,100]];
+function renderGantt(p){
+  $("#ganttNum").textContent=p+"%";
+  $("#ganttBox").innerHTML=GANTT.map(g=>{
+    const done=p>=g[2], doing=p>g[1]&&p<g[2];
+    return `<div class="g"><span>${g[0]}</span><div class="track">`+
+      `<div class="fillbar" style="left:${g[1]}%;width:${g[2]-g[1]}%;opacity:${done?1:doing?.65:.25}"></div></div>`+
+      `<span>${done?"完成":doing?"進行中":"未開始"}</span></div>`;
+  }).join("");
+  const cur=GANTT.find(g=>p>g[1]&&p<g[2]);
+  $("#ganttOut").innerHTML=p>=100?`<span class="ok">專案完成！</span>別忘了結案：驗收、文件移交、經驗檢討。`
+    :`整體進度 ${p}%${cur?`，目前進行中：${cur[0]}`:""}。關鍵路徑上的任務遲到，全案就遲到。`;
+}
+$("#ganttRange").addEventListener("input",e=>renderGantt(+e.target.value));
+renderGantt(35);
+
+/* ---------- 總測驗 20 題 ---------- */
+const FINAL=[
+["網路概論","OSI 七層中，交換器工作在哪一層？",["第 1 層實體層","第 2 層資料鏈結層","第 3 層網路層","第 7 層應用層"],1,"交換器依 MAC 位址轉送，屬第 2 層。"],
+["網路概論","下列哪個是私有 IP 網段？",["8.8.8.8","192.168.1.0/24","203.0.113.0/24","1.1.1.1"],1,"私有網段：10/8、172.16/12、192.168/16。"],
+["網路概論","/25 網段可用主機數？",["62","126","254","30"],1,"主機位 7，2^7-2=126。"],
+["網路概論","HTTPS 使用哪個埠？",["80","22","443","3389"],2,"443 是 HTTPS，80 是 HTTP。"],
+["網路概論","TCP 與 UDP 的差別，正確的是？",["UDP 保證送達","TCP 有重傳與順序保證","TCP 比較快所以串流都用 TCP","兩者完全相同"],1,"TCP 可靠、UDP 快速。"],
+["網路概論","不同 VLAN 之間互通需要？",["交換器重開機","第 3 層設備轉送","同一條網路線","改 MAC 位址"],1,"VLAN 隔離，跨 VLAN 要路由。"],
+["網路概論","DNS 查詢主要使用？",["TCP 80","UDP 53","UDP 443","TCP 22"],1,"查詢 UDP 53，區域傳輸 TCP 53。"],
+["作業系統","Linux 權限 644 代表？",["所有人可寫","擁有者讀寫、其他人唯讀","只有擁有者能讀","檔案加密"],1,"6=rw-，4=r--。"],
+["作業系統","RAID 5 可容錯幾顆硬碟？",["0 顆","1 顆","2 顆","任意顆"],1,"RAID 5 容錯一顆，RAID 6 容錯兩顆。"],
+["作業系統","備份 3-2-1 的「1」是指？",["1 台備份主機","1 份異地副本","1 天備一次","1 人負責"],1,"3 份、2 種媒體、1 份異地。"],
+["作業系統","AD 中 GPO 套用順序最後、優先權最高的是？",["本機","站台","網域","OU"],3,"LSDOU：本機→站台→網域→OU，後者優先。"],
+["作業系統","WSUS 的主要功能是？",["防毒掃描","集中管理 Windows 更新核准","備份檔案","管理帳號"],1,"WSUS 先測再發、分批核准。"],
+["作業系統","SSH 預設埠是？",["21","22","23","25"],1,"22 SSH，23 Telnet（不加密，勿用）。"],
+["資訊安全","CIA 三角不包含下列哪項？",["機密性","完整性","可用性","便利性"],3,"CIA＝機密性、完整性、可用性。"],
+["資訊安全","雜湊（Hash）的特性是？",["可解密還原","單向不可逆，驗完整性","加密速度最快","需要公私鑰"],1,"雜湊是檔案指紋，只能比對。"],
+["資訊安全","WAF 主要防禦？",["DDoS 流量洪水","SQL 注入與 XSS","硬碟故障","密碼遺忘"],1,"WAF 看 HTTP 內容，擋注入與 XSS。"],
+["資訊安全","防火牆規則比對順序？",["由下而上","由上而下，第一條符合就執行","最長規則優先","隨機"],1,"上先贏、尾全擋。"],
+["資訊安全","EDR 與傳統防毒差別？",["EDR 比較便宜","EDR 看行為、可隔離與回放","防毒能隔離主機","完全相同"],1,"防毒認臉、EDR 看行為。"],
+["資訊安全","多因素驗證 MFA 的例子是？",["密碼打兩次","密碼加手機驗證碼","密碼設長一點","定期換密碼"],1,"知道的＋擁有的，兩種因素。"],
+["資訊安全","勒索軟體告警的第一步？",["重開機","隔離主機阻止擴散","付贖金","刪除所有檔案"],1,"先隔離、再調查、後復原。"]];
+let finalAns=new Array(FINAL.length).fill(-1);
+function renderFinal(){
+  $("#finalBox").innerHTML=FINAL.map((f,i)=>`
+  <div class="quiz" data-fi="${i}" style="margin-bottom:18px">
+    <p class="q">${i+1}. <span class="badge b-exam">${f[0]}</span>${esc(f[1])}</p>
+    <div class="opts">${f[2].map((o,j)=>`<button class="opt" type="button" data-j="${j}">${"ABCD"[j]}. ${esc(o)}</button>`).join("")}</div>
+    <div class="why"><b>解析：</b>${esc(f[4])}</div>
+  </div>`).join("");
+  $$("#finalBox .quiz").forEach(qz=>{
+    const i=+qz.dataset.fi;
+    qz.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>{
+      finalAns[i]=+btn.dataset.j;
+      qz.querySelectorAll(".opt").forEach(b=>b.classList.remove("right","wrong"));
+      btn.classList.add(finalAns[i]===FINAL[i][3]?"right":"wrong");
+      qz.querySelector(`.opt[data-j="${FINAL[i][3]}"]`).classList.add("right");
+      qz.querySelector(".why").classList.add("show");
+    }));
+  });
+  $("#finalResult").textContent="";
+}
+renderFinal();
+$("#finalScore").addEventListener("click",()=>{
+  const answered=finalAns.filter(a=>a>=0).length;
+  const score=finalAns.filter((a,i)=>a===FINAL[i][3]).length;
+  $("#finalResult").textContent=answered<FINAL.length
+    ?`已答 ${answered}/${FINAL.length} 題，目前答對 ${score} 題，全部答完再看總分。`
+    :`總分 ${score} / ${FINAL.length}${score>=18?"，達到上考場標準！":score>=14?"，接近了，回去複習錯題模組。":"，先把錯題對應模組重讀一遍再挑戰。"}`;
+});
+$("#finalReset").addEventListener("click",()=>{finalAns=new Array(FINAL.length).fill(-1);renderFinal();});
+</script>
+</body>
+</html>
